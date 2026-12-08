@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="640" height="400" rx="14" fill="#0b1f24"/>
+  <rect width="640" height="40" rx="14" fill="#11343b"/><rect y="26" width="640" height="14" fill="#11343b"/>
+  <circle cx="22" cy="20" r="6" fill="#ff6b6b"/><circle cx="40" cy="20" r="6" fill="#ffd166"/><circle cx="58" cy="20" r="6" fill="#06d6a0"/>
+  <text x="84" y="25" fill="#e6fffb" font-size="14" font-weight="700">e-Vilochan</text>
+  <text x="170" y="25" fill="#7fbfb6" font-size="12">Remote ICU · District Hospital, Bed 4</text>
+  <circle cx="560" cy="20" r="5" fill="#06d6a0"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+  <text x="572" y="24" fill="#06d6a0" font-size="11">LIVE</text>
+  <!-- ECG -->
+  <rect x="20" y="56" width="400" height="128" rx="10" fill="#0f2a30"/>
+  <text x="34" y="76" fill="#7fbfb6" font-size="11">ECG · Lead II</text>
+  <polyline fill="none" stroke="#06d6a0" stroke-width="2.2" stroke-linejoin="round"
+    points="34,140 70,140 80,134 90,140 104,140 110,150 118,92 126,160 134,140 160,140 172,130 186,140 214,140 220,150 228,92 236,160 244,140 270,140 282,130 296,140 324,140 330,150 338,92 346,160 354,140 380,140 392,130 406,140"/>
+  <!-- vitals -->
+  <g>
+    <rect x="436" y="56" width="184" height="60" rx="10" fill="#3b1218" stroke="#ff6b6b" stroke-width="2"/>
+    <text x="450" y="76" fill="#ffb3b3" font-size="11">HEART RATE</text>
+    <text x="450" y="106" fill="#ff6b6b" font-size="28" font-weight="700">128</text><text x="506" y="106" fill="#ffb3b3" font-size="12">bpm ▲</text>
+    <rect x="436" y="124" width="88" height="60" rx="10" fill="#0f2a30"/>
+    <text x="448" y="144" fill="#7fbfb6" font-size="11">SpO₂</text>
+    <text x="448" y="172" fill="#4cc9f0" font-size="22" font-weight="700">94%</text>
+    <rect x="532" y="124" width="88" height="60" rx="10" fill="#0f2a30"/>
+    <text x="544" y="144" fill="#7fbfb6" font-size="11">BP</text>
+    <text x="544" y="172" fill="#ffd166" font-size="20" font-weight="700">132/86</text>
+  </g>
+  <!-- OCR panel -->
+  <rect x="20" y="198" width="250" height="182" rx="10" fill="#0f2a30"/>
+  <text x="34" y="218" fill="#7fbfb6" font-size="11">Bedside monitor → OCR</text>
+  <rect x="34" y="228" width="222" height="110" rx="6" fill="#111" stroke="#2c4a50"/>
+  <text x="46" y="256" fill="#22ff88" font-family="Consolas, monospace" font-size="16">HR 128  SpO2 94</text>
+  <text x="46" y="282" fill="#ffee55" font-family="Consolas, monospace" font-size="16">NIBP 132/86</text>
+  <text x="46" y="308" fill="#55ccff" font-family="Consolas, monospace" font-size="16">RR 24   T 38.2</text>
+  <rect x="40" y="236" width="210" height="88" fill="none" stroke="#06d6a0" stroke-dasharray="5 4"/>
+  <text x="34" y="362" fill="#7fbfb6" font-size="11">Tesseract · read in 0.8 s</text>
+  <!-- AI insight + alert -->
+  <rect x="284" y="198" width="336" height="112" rx="10" fill="#0f2a30"/>
+  <text x="298" y="218" fill="#7fbfb6" font-size="11">AI insight · Qwen2.5-VL + LLaMA</text>
+  <text x="298" y="244" fill="#e6fffb" font-size="13">Sustained tachycardia with low-grade fever</text>
+  <text x="298" y="264" fill="#e6fffb" font-size="13">and falling SpO₂. Possible early sepsis:</text>
+  <text x="298" y="284" fill="#e6fffb" font-size="13">check lactate, review fluids.</text>
+  <rect x="284" y="320" width="336" height="60" rx="10" fill="#ff6b6b"/>
+  <text x="300" y="346" fill="#fff" font-size="15" font-weight="700">⚠ Alert sent to Dr. Mehta (on call)</text>
+  <text x="300" y="366" fill="#ffe3e3" font-size="12">Socket.io · delivered in 2.1 s</text>
+</svg>
