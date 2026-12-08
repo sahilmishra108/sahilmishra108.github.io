@@ -229,25 +229,35 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
    ========================================================= */
 .crate-title{text-align:center;font-family:var(--scribble);font-size:32px;margin:56px 0 18px}
 .crate-title small{font-size:20px;color:#666}
-.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 22px}
-.track{position:relative;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
-.track .sleeve-art{display:block;position:relative;aspect-ratio:1;border-radius:4px;z-index:2;
-  background:#222 center/cover no-repeat;box-shadow:0 8px 16px rgba(0,0,0,.25);transition:transform .3s}
-.track{display:block}
-.track .disc{position:absolute;top:4px;left:4%;width:92%;aspect-ratio:1;border-radius:50%;z-index:1;
-  background:radial-gradient(circle,#e63946 0 14%,#111 15% 17%,#1b1b1b 18% 30%,#2a2a2a 31% 32%,#1b1b1b 33% 46%,#2a2a2a 47% 48%,#151515 49%);
-  transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
-.track:hover .disc,.track.playing .disc{transform:translateX(34%)}
-.track.playing .disc{animation:spin 2.2s linear infinite}
-@keyframes spin{from{transform:translateX(34%) rotate(0)}to{transform:translateX(34%) rotate(360deg)}}
-.track .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;
-  font-size:34px;color:#fff;opacity:0;background:rgba(0,0,0,.35);border-radius:4px;transition:opacity .2s}
-.track:hover .play,.track.playing .play{opacity:1}
-.track.playing .play{background:rgba(35,70,199,.45)}
-.track b{display:block;margin-top:8px;font-size:18px;line-height:1.15}
-.track small{display:block;font-size:14px;color:#666;line-height:1.2}
-.track:nth-child(odd) .sleeve-art{transform:rotate(-1.5deg)}.track:nth-child(even) .sleeve-art{transform:rotate(1.5deg)}
-.track:hover .sleeve-art{transform:rotate(0) translateY(-4px)}
+/* six mini newspaper clippings, each with its own iPod */
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:34px 28px}
+.track{background:#ece6d6;padding:14px 16px 16px;font-family:'Lora',serif;cursor:pointer;
+  box-shadow:0 10px 22px rgba(0,0,0,.18);transition:transform .3s,box-shadow .3s;outline:none}
+.track:nth-child(odd){transform:rotate(-1.2deg)}.track:nth-child(even){transform:rotate(1.2deg)}
+.track:hover,.track:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.22)}
+.track.playing{box-shadow:0 0 0 3px #2346c7,0 16px 30px rgba(0,0,0,.22)}
+.track .mast{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid #999;padding-bottom:3px}
+.track .row{display:grid;grid-template-columns:128px 1fr;gap:16px;margin-top:10px;align-items:start}
+.mini{background:linear-gradient(180deg,#fdfdfd,#dcdcdc);border-radius:14px;padding:8px;box-shadow:inset 0 0 0 2px #bbb}
+.mini .scr{background:#cfe0ef;border-radius:5px;padding:5px 6px;font-family:sans-serif;font-size:10px;min-height:58px;line-height:1.25}
+.mini .scr b{display:block;font-size:11px}
+.mini .scr .eq{height:9px;margin-left:3px}
+.track.playing .eq b{animation:eq .6s ease-in-out infinite alternate}
+.track.playing .eq b:nth-child(2){animation-delay:.2s}.track.playing .eq b:nth-child(3){animation-delay:.4s}
+.mini .whl{width:92px;height:92px;margin:8px auto 0;border-radius:50%;background:#f4f4f4;box-shadow:inset 0 0 0 1px #bbb;
+  position:relative;font-family:sans-serif;font-size:9px;color:#777}
+.mini .whl .m{position:absolute;top:6px;left:0;right:0;text-align:center}
+.mini .whl .l{position:absolute;left:7px;top:50%;transform:translateY(-50%)}
+.mini .whl .r{position:absolute;right:7px;top:50%;transform:translateY(-50%)}
+.mini .play{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#e2e2e2;
+  box-shadow:inset 0 0 0 1px #bbb;display:flex;align-items:center;justify-content:center;font-size:13px;color:#555;transition:background .2s}
+.track:hover .mini .play{background:#d4dcf7;color:#2346c7}
+.track.playing .mini .play{background:#2346c7;color:#fff}
+.track h4{font-size:19px;line-height:1.2;margin:0 0 6px}
+.track p{font-size:13px;margin:0;text-align:justify}
+.track .who-sings{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a6a4f;margin-bottom:4px}
+.track .hand-note{font-family:var(--scribble);color:var(--blue);font-size:18px;transform:rotate(-2deg);margin-top:8px;line-height:1.1}
+@media (max-width:700px){ .tracks{grid-template-columns:1fr} .track .row{grid-template-columns:110px 1fr} }
 
 .np{position:fixed;left:22px;bottom:22px;z-index:65;width:300px;max-width:calc(100vw - 120px);background:#232326;color:#fff;
   border-radius:14px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
@@ -517,12 +527,12 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
           <h3>Has the music player made us anti-social?</h3>
           <p>Half of humankind wired up to a parallel universe, oblivious to their surroundings. Should you take one earbud out to talk to the barista? Both? Just nod and hope for the best?</p>
           <p>Experts remain divided. Meanwhile, the author of this site keeps a playlist on loop and refuses to apologise for it.</p>
-          <div class="hand">← what's on repeat for me lately. press play, or tap any record below.</div>
+          <div class="hand">← what's on repeat for me lately. press play, or tap any clipping below.</div>
         </div>
       </div>
     </div>
 
-    <h3 class="crate-title">the record crate <small>(tap one, it plays)</small></h3>
+    <h3 class="crate-title">extra! extra! <small>(tap any clipping, it plays)</small></h3>
     <div class="tracks" id="tracks"></div>
   </section>
 
@@ -637,20 +647,33 @@ const ME = {
     ["Compiler Design", "CS core", "nope"],
     ["Computer Networks", "CS core", "nope"]
   ],
-  // [title, artist, YouTube video id]: the id is the part after "watch?v=" in a YouTube link
+  // [title, artist, YouTube video id, newspaper clipping text]
+  // the id is the part after "watch?v=" in a YouTube link
   songs: [
-    ["Kun Faya Kun", "A. R. Rahman, Javed Ali, Mohit Chauhan", "T94PHkuydcw"],
-    ["Bohemian Rhapsody", "Queen", "fJ9rUzIMcZQ"],
-    ["Kesariya", "Arijit Singh · Pritam", "BddP6PYo2gs"],
-    ["Blinding Lights", "The Weeknd", "4NRXx6U8ABQ"],
-    ["Channa Mereya", "Arijit Singh · Pritam", "bzSTpdcs-EI"],
-    ["Here Comes the Sun", "The Beatles", "KQetemT1sWc"],
-    ["Believer", "Imagine Dragons", "7wtfhZwyrcc"],
-    ["Tum Hi Ho", "Arijit Singh · Mithoon", "Umqb9KENgmk"],
-    ["Perfect", "Ed Sheeran", "2Vv-BfVoq4g"],
-    ["Agar Tum Saath Ho", "Alka Yagnik, Arijit Singh · A. R. Rahman", "sK7riqg2mr4"],
-    ["Shayad", "Arijit Singh · Pritam", "MJyKN-8UncM"],
-    ["Shape of You", "Ed Sheeran", "JGwWNGJdvx8"]
+    ["Gravity", "John Mayer", "_iGOWk-r614",
+      { paper: "The Evening Strum", page: 7, head: "Local man still not over that guitar solo",
+        blurb: "Years later, the bends still hit just as hard. Sources confirm it remains the official soundtrack of debugging past 2am.",
+        note: "best played loud, alone, at night." }],
+    ["Slow Dancing in a Burning Room", "John Mayer", "aEi646akxko",
+      { paper: "The Evening Strum", page: 8, head: "Romance, but make it a fire hazard",
+        blurb: "Fire marshals advise against it. Guitarists advise learning the intro immediately. The live version is, frankly, unfair.",
+        note: "the live one > everything." }],
+    ["Bohemian Rhapsody", "Queen", "fJ9rUzIMcZQ",
+      { paper: "Rhapsody Times", page: 1, head: "Six minutes, no chorus, still a banger",
+        blurb: "Experts once called it far too long for radio. Radio, it turns out, strongly disagreed. Air-guitar sales remain at record highs.",
+        note: "the headbang part is mandatory." }],
+    ["Don't Stop Me Now", "Queen", "HgzGwKwLmgM",
+      { paper: "Rhapsody Times", page: 2, head: "Officially cleared for maximum speed",
+        blurb: "Recommended dose: once before every deadline. Known side effects include sudden air-piano and unreasonable optimism.",
+        note: "instant mood fix. works every time." }],
+    ["Baharon Phool Barsao", "Mohammed Rafi", "sk9PP1XQ9ro",
+      { paper: "Bombay Melody Mail", page: 3, head: "1966 called. It's still the best wedding song.",
+        blurb: "Decades on, no shaadi playlist has dared to skip it. Rafi sahab remains, by unanimous verdict, undefeated.",
+        note: "papa's favourite. now mine too." }],
+    ["Kya Hua Tera Wada", "Mohammed Rafi", "Z5D1dhTMclI",
+      { paper: "Bombay Melody Mail", page: 4, head: "Breaking: promises broken, hearts too",
+        blurb: "Filed under songs that make you want to call someone you shouldn't. Rafi's voice quietly does the rest.",
+        note: "volume up, lights down." }]
   ]
 };
 /* ========================================================================= */
@@ -794,12 +817,26 @@ $("#plOwner").textContent = `${ME.short}'s favourites`;
 const N = ME.songs.length;
 let s = 0, loaded = false, playing = false, prog = 0, timer;
 
-$("#tracks").innerHTML = ME.songs.map(([t, a, id], i) => `
-  <button class="track" data-i="${i}" aria-label="Play ${esc(t)} by ${esc(a)}">
-    <span class="disc"></span>
-    <span class="sleeve-art" style="background-image:url('https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg')"><span class="play">▶</span></span>
-    <b>${esc(t)}</b><small>${esc(a)}</small>
-  </button>`).join("");
+const clipDate = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+$("#tracks").innerHTML = ME.songs.map(([t, a, id, c = {}], i) => `
+  <article class="track" data-i="${i}" role="button" tabindex="0" aria-label="Play ${esc(t)} by ${esc(a)}">
+    <div class="mast"><span>${esc(c.paper || "The Daily Scroll")}</span><span>${clipDate}</span><span>Page ${c.page || i + 1}</span></div>
+    <div class="row">
+      <div class="mini">
+        <div class="scr"><span style="opacity:.6">now playing</span><span class="eq"><b></b><b></b><b></b></span><b>${esc(t)}</b>${esc(a)}</div>
+        <div class="whl"><span class="m">MENU</span><span class="l">|◀◀</span><span class="r">▶▶|</span><span class="play">▶</span></div>
+      </div>
+      <div>
+        <div class="who-sings">${esc(a)} · ${esc(t)}</div>
+        <h4>${esc(c.head || t)}</h4>
+        <p>${esc(c.blurb || "")}</p>
+        ${c.note ? `<div class="hand-note">↑ ${esc(c.note)}</div>` : ""}
+      </div>
+    </div>
+  </article>`).join("");
+$("#tracks").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("track")) { e.preventDefault(); e.target.click(); }
+});
 
 function ytCmd(func) {
   const f = $("#npVideo iframe");
