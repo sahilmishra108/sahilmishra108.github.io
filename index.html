@@ -422,7 +422,47 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
   .graveyard h2{font-size:40px}
   .chapter{padding:16px}
   .clip-paper .grid{grid-template-columns:1fr}
+
+  /* phones: tighter page, no sideways scroll, bigger tap targets */
+  main{padding:14px 16px 100px}
+  hr.rule{margin:42px 0}
+  .tone{width:min(260px,100%)}
+  .tone button{padding:8px 6px;min-height:40px}
+  .post h3{padding-right:62px}
+  .note{height:auto;min-height:150px}
+  .cork > .flip{display:none}
+  .sub form{flex-wrap:nowrap}
+  .sub input{min-width:0}
+  .sub button{padding:0 14px;min-height:42px}
+  .graveyard{padding:20px 14px 22px}
+  .chapter h3{font-size:36px}
+  .wheel{width:160px;height:160px}
+  .wheel button{padding:8px 6px}
+  .wheel .menu{top:2px}.wheel .pp{bottom:2px}.wheel .nx{right:2px}.wheel .pv{left:2px}
+  .stack:not(.open) .track{transform:translateX(-50%) rotate(calc(var(--r) * .6)) translate(calc(var(--x) * .4),calc(var(--y) * .6))}
+  .np{left:12px;bottom:12px;max-width:calc(100vw - 112px)}
+  .np-ctrl{gap:6px}
+  .np-ctrl button{height:40px;width:auto;flex:1}
+  .ai-fab{right:12px;bottom:12px;padding:12px 20px}
+  .ai-panel{right:8px;left:8px;width:auto;max-width:none;bottom:76px;height:520px;max-height:calc(100dvh - 96px)}
+  .ai-panel header button{padding:4px 12px;min-height:40px}
+  .chips button{padding:6px 12px;font-size:15px}
+  .ai-panel input{font-size:16px;padding:12px}
+  .ai-panel form button{padding:0 18px;min-width:48px}
 }
+@media (max-width:380px){
+  body{font-size:18px}
+  .intro-text{font-size:19px}
+  .graveyard h2{font-size:34px}
+  .chapter h3{font-size:30px}
+  .napkin{font-size:19px!important;padding:16px 14px}
+  .cup{width:130px;margin-left:-65px}
+  .libcard{padding:18px 12px;font-size:13px}
+  .libcard th,.libcard td{padding:5px 2px}
+}
+/* the tilted clippings and doodles must never make the page scroll sideways */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 </style>
 </head>
 <body>
