@@ -227,8 +227,19 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 /* =========================================================
    Record crate: playable music cards
    ========================================================= */
-.crate-title{text-align:center;font-family:var(--scribble);font-size:32px;margin:56px 0 18px}
-.crate-title small{font-size:20px;color:#666}
+/* the six clippings sit in a messy pile underneath the main clipping */
+.stack{position:relative}
+.stack .clip-paper{position:relative;z-index:10;cursor:pointer;transition:transform .3s}
+.stack:not(.open) .clip-paper:hover{transform:rotate(-1deg) translateY(-6px)}
+.peek-tag{position:absolute;right:18px;bottom:-14px;background:#2346c7;color:#fff;font-family:var(--hand);
+  font-size:15px;padding:2px 12px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:bob 3s ease-in-out infinite}
+.stack:not(.open) .tracks{position:absolute;inset:0;pointer-events:none}
+.stack:not(.open) .track{position:absolute;left:50%;top:0;width:min(620px,100%);height:100%;overflow:hidden;
+  transform:translateX(-50%) rotate(var(--r)) translate(var(--x),var(--y));box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.stack.open .tracks{margin-top:46px}
+.stack.open .track{animation:dealOut .7s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--i) * .09s)}
+@keyframes dealOut{from{opacity:0;transform:translateY(-260px) rotate(var(--r)) scale(.85)}}
+.stack.open .peek-tag{background:#232326}
 /* six mini newspaper clippings, each with its own iPod */
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:34px 28px}
 .track{background:#ece6d6;padding:14px 16px 16px;font-family:'Lora',serif;cursor:pointer;
@@ -510,7 +521,8 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
 
   <!-- ===== music ===== -->
   <section>
-    <div class="clip-paper">
+   <div class="stack" id="stack">
+    <div class="clip-paper" id="mainClip" role="button" tabindex="0" aria-expanded="false" aria-controls="tracks">
       <div class="mast"><span>The Daily Scroll</span><span id="mastDate"></span><span>Page 25</span></div>
       <div class="grid">
         <div class="player">
@@ -527,13 +539,14 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
           <h3>Has the music player made us anti-social?</h3>
           <p>Half of humankind wired up to a parallel universe, oblivious to their surroundings. Should you take one earbud out to talk to the barista? Both? Just nod and hope for the best?</p>
           <p>Experts remain divided. Meanwhile, the author of this site keeps a playlist on loop and refuses to apologise for it.</p>
-          <div class="hand">← what's on repeat for me lately. press play, or tap any clipping below.</div>
+          <div class="hand" id="stackHint">← what's on repeat for me lately. tap this paper to spread out the whole stack.</div>
         </div>
       </div>
+      <span class="peek-tag" id="peekTag">+6 clippings underneath ▾</span>
     </div>
 
-    <h3 class="crate-title">extra! extra! <small>(tap any clipping, it plays)</small></h3>
     <div class="tracks" id="tracks"></div>
+   </div>
   </section>
 
   <!-- floating now-playing mini player -->
@@ -666,14 +679,14 @@ const ME = {
       { paper: "Rhapsody Times", page: 2, head: "Officially cleared for maximum speed",
         blurb: "Recommended dose: once before every deadline. Known side effects include sudden air-piano and unreasonable optimism.",
         note: "instant mood fix. works every time." }],
-    ["Baharon Phool Barsao", "Mohammed Rafi", "sk9PP1XQ9ro",
-      { paper: "Bombay Melody Mail", page: 3, head: "1966 called. It's still the best wedding song.",
-        blurb: "Decades on, no shaadi playlist has dared to skip it. Rafi sahab remains, by unanimous verdict, undefeated.",
-        note: "papa's favourite. now mine too." }],
-    ["Kya Hua Tera Wada", "Mohammed Rafi", "Z5D1dhTMclI",
-      { paper: "Bombay Melody Mail", page: 4, head: "Breaking: promises broken, hearts too",
-        blurb: "Filed under songs that make you want to call someone you shouldn't. Rafi's voice quietly does the rest.",
-        note: "volume up, lights down." }]
+    ["Deewana Hua Badal", "Mohammed Rafi & Asha Bhosle", "idC4iAUGc6g",
+      { paper: "Bombay Melody Mail", page: 3, head: "Clouds lose their minds over Kashmir, again",
+        blurb: "Weather officials report unusually romantic skies. Locals blame Rafi sahab and Asha ji. Nobody is complaining.",
+        note: "monsoon mood, any season." }],
+    ["Khoya Khoya Chand", "Mohammed Rafi", "jgINHfzMQuQ",
+      { paper: "Bombay Melody Mail", page: 4, head: "Moon reported missing; open sky unbothered",
+        blurb: "Search parties found it humming along to Rafi, refusing to come home. Stargazers say this is completely understandable.",
+        note: "for late-night walks." }]
   ]
 };
 /* ========================================================================= */
@@ -818,8 +831,10 @@ const N = ME.songs.length;
 let s = 0, loaded = false, playing = false, prog = 0, timer;
 
 const clipDate = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const pile = [[-5, -14, 8], [4, 12, -6], [-3, -8, 12], [6, 16, -10], [-6, -18, 6], [3, 10, 14]]; // rotate°, x px, y px
 $("#tracks").innerHTML = ME.songs.map(([t, a, id, c = {}], i) => `
-  <article class="track" data-i="${i}" role="button" tabindex="0" aria-label="Play ${esc(t)} by ${esc(a)}">
+  <article class="track" data-i="${i}" role="button" tabindex="-1" aria-label="Play ${esc(t)} by ${esc(a)}"
+    style="--i:${i};--r:${pile[i % 6][0]}deg;--x:${pile[i % 6][1]}px;--y:${pile[i % 6][2]}px">
     <div class="mast"><span>${esc(c.paper || "The Daily Scroll")}</span><span>${clipDate}</span><span>Page ${c.page || i + 1}</span></div>
     <div class="row">
       <div class="mini">
@@ -834,6 +849,19 @@ $("#tracks").innerHTML = ME.songs.map(([t, a, id, c = {}], i) => `
       </div>
     </div>
   </article>`).join("");
+// tap the main clipping to spread the pile out (or gather it back)
+function toggleStack() {
+  const open = $("#stack").classList.toggle("open");
+  $("#mainClip").setAttribute("aria-expanded", open);
+  $("#peekTag").textContent = open ? "put them back ▴" : `+${N} clippings underneath ▾`;
+  document.querySelectorAll(".track").forEach(el => el.tabIndex = open ? 0 : -1);
+  if (!open) $("#stack").scrollIntoView({ block: "center" });
+}
+$("#peekTag").textContent = `+${N} clippings underneath ▾`;
+$("#mainClip").addEventListener("click", e => { if (!e.target.closest(".wheel")) toggleStack(); });
+$("#mainClip").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.id === "mainClip") { e.preventDefault(); toggleStack(); }
+});
 $("#tracks").addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("track")) { e.preventDefault(); e.target.click(); }
 });
