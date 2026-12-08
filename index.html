@@ -48,12 +48,20 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 /* =========================================================
    Intro + pen
    ========================================================= */
-.intro{position:relative;margin-top:44px;min-height:240px}
-.intro-text{max-width:640px;font-size:21px;transition:opacity .25s}
+.intro{position:relative;margin-top:44px;min-height:470px}
+.intro-text{max-width:560px;font-size:21px;transition:opacity .25s}
+/* profile photo: a taped polaroid in the empty top-right */
+.pfp{position:absolute;right:0;top:-30px;width:230px;background:#fbfbf8;padding:10px 10px 8px;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);transform:rotate(4deg);transition:transform .35s;z-index:2}
+.pfp:hover{transform:rotate(0) scale(1.04)}
+.pfp img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 45%}
+.pfp .cap{font-family:var(--scribble);font-size:20px;text-align:center;margin-top:6px;line-height:1.1}
+.pfp::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;
+  background:rgba(246,226,122,.75);transform:rotate(-5deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .intro-text p{margin:0 0 18px}
 .intro.ats .intro-text{font-family:Georgia,'Times New Roman',serif;font-size:18px}
 .pen{
-  position:absolute;right:40px;top:110px;width:260px;height:20px;transform:rotate(28deg);
+  position:absolute;right:250px;top:330px;width:260px;height:20px;transform:rotate(28deg);
   border-radius:10px 4px 4px 10px;
   background:linear-gradient(180deg,#355a52 0%,#1f3a35 55%,#14241f 100%);
   box-shadow:6px 14px 18px rgba(0,0,0,.28);
@@ -65,7 +73,7 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 .pen::after{ /* nib */
   content:"";position:absolute;right:-30px;top:3px;border-left:32px solid #c9a24a;border-top:7px solid transparent;border-bottom:7px solid transparent;
 }
-.pen-note{position:absolute;right:0;top:230px;width:200px;text-align:center;font-family:var(--scribble);color:var(--blue);font-size:19px;line-height:1.05;transform:rotate(-4deg)}
+.pen-note{position:absolute;right:20px;top:395px;width:200px;text-align:center;font-family:var(--scribble);color:var(--blue);font-size:19px;line-height:1.05;transform:rotate(-4deg)}
 
 /* =========================================================
    Contact: cutting board + cup + napkin
@@ -216,6 +224,46 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 .clip-paper p{font-size:14px;margin:0 0 8px;text-align:justify}
 .clip-paper .hand{font-family:var(--scribble);color:var(--blue);font-size:19px;transform:rotate(-2deg);margin-top:12px}
 
+/* =========================================================
+   Record crate: playable music cards
+   ========================================================= */
+.crate-title{text-align:center;font-family:var(--scribble);font-size:32px;margin:56px 0 18px}
+.crate-title small{font-size:20px;color:#666}
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 22px}
+.track{position:relative;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.track .sleeve-art{display:block;position:relative;aspect-ratio:1;border-radius:4px;z-index:2;
+  background:#222 center/cover no-repeat;box-shadow:0 8px 16px rgba(0,0,0,.25);transition:transform .3s}
+.track{display:block}
+.track .disc{position:absolute;top:4px;left:4%;width:92%;aspect-ratio:1;border-radius:50%;z-index:1;
+  background:radial-gradient(circle,#e63946 0 14%,#111 15% 17%,#1b1b1b 18% 30%,#2a2a2a 31% 32%,#1b1b1b 33% 46%,#2a2a2a 47% 48%,#151515 49%);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.track:hover .disc,.track.playing .disc{transform:translateX(34%)}
+.track.playing .disc{animation:spin 2.2s linear infinite}
+@keyframes spin{from{transform:translateX(34%) rotate(0)}to{transform:translateX(34%) rotate(360deg)}}
+.track .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;
+  font-size:34px;color:#fff;opacity:0;background:rgba(0,0,0,.35);border-radius:4px;transition:opacity .2s}
+.track:hover .play,.track.playing .play{opacity:1}
+.track.playing .play{background:rgba(35,70,199,.45)}
+.track b{display:block;margin-top:8px;font-size:18px;line-height:1.15}
+.track small{display:block;font-size:14px;color:#666;line-height:1.2}
+.track:nth-child(odd) .sleeve-art{transform:rotate(-1.5deg)}.track:nth-child(even) .sleeve-art{transform:rotate(1.5deg)}
+.track:hover .sleeve-art{transform:rotate(0) translateY(-4px)}
+
+.np{position:fixed;left:22px;bottom:22px;z-index:65;width:300px;max-width:calc(100vw - 120px);background:#232326;color:#fff;
+  border-radius:14px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.np.show{transform:none}
+.np-video{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.np-video iframe{width:100%;height:100%;border:0;display:block}
+.np-info{display:flex;gap:10px;align-items:center;margin-top:8px}
+.np-info b{display:block;font-size:17px;line-height:1.1}.np-info small{font-size:13px;opacity:.7}
+.np-yt{display:block;font-size:12px;color:#9fb2ff}
+.np-disc{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#e63946 0 18%,#111 20% 100%);animation:spin0 2s linear infinite}
+.np.paused .np-disc{animation-play-state:paused}
+@keyframes spin0{to{transform:rotate(360deg)}}
+.np-ctrl{display:flex;justify-content:space-between;margin-top:8px}
+.np-ctrl button{background:#3a3a3e;border:0;color:#fff;border-radius:8px;width:54px;height:30px;cursor:pointer;font-size:15px}
+.np-ctrl button:hover{background:#2346c7}
+
 footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
 
 /* =========================================================
@@ -323,6 +371,11 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
    ========================================================= */
 @media (max-width:700px){
   .pen,.pen-note{display:none}
+  .intro{min-height:0}
+  .pfp{position:relative;right:auto;top:auto;margin:10px auto 34px;width:180px}
+  .pfp img{height:200px}
+  .intro{display:flex;flex-direction:column}
+  .intro .pfp{order:-1}
   .board{height:auto;padding:200px 18px 26px;border-radius:24px}
   .board .hole{display:none}
   .cup{left:50%;margin-left:-75px;top:-40px;transform:rotate(-8deg)}
@@ -361,6 +414,7 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
 
   <!-- ===== intro ===== -->
   <section class="intro" id="intro">
+    <figure class="pfp" style="margin:0"><img id="pfpImg" alt="Sahil Mishra in the mountains"><div class="cap" id="pfpCap"></div></figure>
     <div class="intro-text" id="introText"></div>
     <div class="pen" aria-hidden="true"></div>
     <div class="pen-note" id="penNote"></div>
@@ -463,11 +517,26 @@ footer{text-align:center;margin-top:60px;font-size:16px;color:#666}
           <h3>Has the music player made us anti-social?</h3>
           <p>Half of humankind wired up to a parallel universe, oblivious to their surroundings. Should you take one earbud out to talk to the barista? Both? Just nod and hope for the best?</p>
           <p>Experts remain divided. Meanwhile, the author of this site keeps a playlist on loop and refuses to apologise for it.</p>
-          <div class="hand">↑ what's on repeat for me lately. press play, it won't judge you.</div>
+          <div class="hand">← what's on repeat for me lately. press play, or tap any record below.</div>
         </div>
       </div>
     </div>
+
+    <h3 class="crate-title">the record crate <small>(tap one, it plays)</small></h3>
+    <div class="tracks" id="tracks"></div>
   </section>
+
+  <!-- floating now-playing mini player -->
+  <div class="np" id="np" aria-live="polite">
+    <div class="np-video" id="npVideo"></div>
+    <div class="np-info"><span class="np-disc"></span><div><b id="npTitle"></b><small id="npArtist"></small> <a id="npYt" class="np-yt" target="_blank" rel="noopener">open on YouTube ↗</a></div></div>
+    <div class="np-ctrl">
+      <button id="npPrev" aria-label="previous">⏮</button>
+      <button id="npPlay" aria-label="play/pause">⏸</button>
+      <button id="npNext" aria-label="next">⏭</button>
+      <button id="npClose" aria-label="close player">✕</button>
+    </div>
+  </div>
 
   <footer id="foot"></footer>
 </main>
@@ -480,6 +549,8 @@ const ME = {
   name: "Sahil Mishra",
   short: "sahil",               // nickname used in a few playful spots
   initials: "SM",
+  photo: "sahil.jpg",           // profile picture (sits next to index.html)
+  photoCap: "me, above the clouds ⛰",
   intro: {                      // the tone slider switches between these
     chill: [
       "yo, I'm <b>Sahil</b> <span class=\"wave\">👋</span>",
@@ -566,11 +637,20 @@ const ME = {
     ["Compiler Design", "CS core", "nope"],
     ["Computer Networks", "CS core", "nope"]
   ],
+  // [title, artist, YouTube video id]: the id is the part after "watch?v=" in a YouTube link
   songs: [
-    ["Bohemian Rhapsody", "Queen"],
-    ["Kun Faya Kun", "A. R. Rahman"],
-    ["Blinding Lights", "The Weeknd"],
-    ["Here Comes the Sun", "The Beatles"]
+    ["Kun Faya Kun", "A. R. Rahman, Javed Ali, Mohit Chauhan", "T94PHkuydcw"],
+    ["Bohemian Rhapsody", "Queen", "fJ9rUzIMcZQ"],
+    ["Kesariya", "Arijit Singh · Pritam", "BddP6PYo2gs"],
+    ["Blinding Lights", "The Weeknd", "4NRXx6U8ABQ"],
+    ["Channa Mereya", "Arijit Singh · Pritam", "bzSTpdcs-EI"],
+    ["Here Comes the Sun", "The Beatles", "KQetemT1sWc"],
+    ["Believer", "Imagine Dragons", "7wtfhZwyrcc"],
+    ["Tum Hi Ho", "Arijit Singh · Mithoon", "Umqb9KENgmk"],
+    ["Perfect", "Ed Sheeran", "2Vv-BfVoq4g"],
+    ["Agar Tum Saath Ho", "Alka Yagnik, Arijit Singh · A. R. Rahman", "sK7riqg2mr4"],
+    ["Shayad", "Arijit Singh · Pritam", "MJyKN-8UncM"],
+    ["Shape of You", "Ed Sheeran", "JGwWNGJdvx8"]
   ]
 };
 /* ========================================================================= */
@@ -607,6 +687,8 @@ $("#tone").addEventListener("input", e => setTone(e.target.value));
 document.querySelectorAll(".tone button").forEach(b => b.onclick = () => setTone(b.dataset.t));
 setTone(1);
 $("#penNote").textContent = ME.penNote;
+$("#pfpImg").src = ME.photo;
+$("#pfpCap").textContent = ME.photoCap;
 
 /* ---- contact ---- */
 $("#cupName").textContent = ME.short;
@@ -638,7 +720,7 @@ $("#badges").innerHTML = ME.jobs.map(j => `
     <div class="badge" style="--bg:${j.bg}">
       <div class="slot"></div>
       <div class="logo">${esc(j.company)}</div>
-      <div class="avatar">${initials}</div>
+      <div class="avatar" style="${ME.photo ? `background:url('${esc(ME.photo)}') 50% 38%/220% no-repeat` : ""}">${ME.photo ? "" : initials}</div>
       <div class="who">${esc(ME.name)}</div>
       <div class="role">${esc(j.role)}</div>
       <div class="dates">${esc(j.dates)}</div>
@@ -707,15 +789,65 @@ $("#libcard").innerHTML = `
   ${ME.books.map(b => `<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join("")}</table>
   <div style="text-align:right;margin-top:10px;font-size:13px">${esc(ME.libraryNote)}</div>`;
 
-/* ---- music player (visual only) ---- */
+/* ---- music: record crate + iPod + floating player (plays via YouTube) ---- */
 $("#plOwner").textContent = `${ME.short}'s favourites`;
-let s = 0, playing = false, prog = 0, timer;
-const showSong = () => { $("#song").textContent = ME.songs[s][0]; $("#artist").textContent = ME.songs[s][1]; prog = 0; $("#prog").style.width = "0"; };
-const tick = () => { prog += 1; if (prog > 100) { s = (s + 1) % ME.songs.length; showSong(); } $("#prog").style.width = prog + "%"; };
-$("#pp").onclick = () => { playing = !playing; clearInterval(timer); $("#screen").classList.toggle("playing", playing); if (playing) timer = setInterval(tick, 300); };
-$("#nx").onclick = () => { s = (s + 1) % ME.songs.length; showSong(); };
-$("#pv").onclick = () => { s = (s - 1 + ME.songs.length) % ME.songs.length; showSong(); };
-showSong();
+const N = ME.songs.length;
+let s = 0, loaded = false, playing = false, prog = 0, timer;
+
+$("#tracks").innerHTML = ME.songs.map(([t, a, id], i) => `
+  <button class="track" data-i="${i}" aria-label="Play ${esc(t)} by ${esc(a)}">
+    <span class="disc"></span>
+    <span class="sleeve-art" style="background-image:url('https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg')"><span class="play">▶</span></span>
+    <b>${esc(t)}</b><small>${esc(a)}</small>
+  </button>`).join("");
+
+function ytCmd(func) {
+  const f = $("#npVideo iframe");
+  if (f) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+}
+function paint() {
+  const [t, a] = ME.songs[s];
+  $("#song").textContent = t; $("#artist").textContent = a;
+  $("#npTitle").textContent = t; $("#npArtist").textContent = a;
+  $("#npYt").href = `https://www.youtube.com/watch?v=${ME.songs[s][2]}`;
+  document.querySelectorAll(".track").forEach(el => {
+    const on = +el.dataset.i === s && playing;
+    el.classList.toggle("playing", on);
+    el.querySelector(".play").textContent = on ? "❚❚" : "▶";
+  });
+  $("#screen").classList.toggle("playing", playing);
+  $("#np").classList.toggle("paused", !playing);
+  $("#npPlay").textContent = playing ? "⏸" : "▶";
+}
+function playSong(i) {
+  s = (i + N) % N; loaded = true; playing = true;
+  const id = ME.songs[s][2];
+  const origin = encodeURIComponent(location.origin);
+  $("#npVideo").innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&enablejsapi=1&rel=0&playsinline=1&origin=${origin}"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(ME.songs[s][0])}"></iframe>`;
+  $("#np").classList.add("show");
+  prog = 0; clearInterval(timer); timer = setInterval(() => { prog = Math.min(prog + 0.4, 100); $("#prog").style.width = prog + "%"; }, 1000);
+  paint();
+}
+function toggle() {
+  if (!loaded) return playSong(s);
+  playing = !playing; ytCmd(playing ? "playVideo" : "pauseVideo"); paint();
+}
+$("#tracks").onclick = e => {
+  const b = e.target.closest(".track"); if (!b) return;
+  +b.dataset.i === s && loaded ? toggle() : playSong(+b.dataset.i);
+};
+$("#pp").onclick = toggle;            $("#npPlay").onclick = toggle;
+$("#nx").onclick = () => loaded ? playSong(s + 1) : (s = (s + 1) % N, paint());
+$("#pv").onclick = () => loaded ? playSong(s - 1) : (s = (s - 1 + N) % N, paint());
+$("#npNext").onclick = () => playSong(s + 1);
+$("#npPrev").onclick = () => playSong(s - 1);
+$("#npClose").onclick = () => {
+  $("#npVideo").innerHTML = ""; $("#np").classList.remove("show");
+  loaded = playing = false; clearInterval(timer); $("#prog").style.width = "0"; paint();
+};
+paint();
 
 /* ---- footer + console easter egg ---- */
 $("#foot").innerHTML = `handmade by ${esc(ME.name)} · ${now.getFullYear()} · no cookies, only coffee`;
