@@ -185,6 +185,8 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 .chapter .story{font-family:'Lora',serif;font-size:17px;line-height:1.6}
 .chapter .story p:first-child::first-letter{float:left;font-family:'Creepster',cursive;font-size:44px;line-height:.9;padding:4px 8px 0 0;color:#2f7d32}
 .chapter .shot{height:260px;border-radius:10px;margin:16px 0 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-align:center;padding:20px}
+.chapter .shot.has-img{height:auto;padding:10px}
+.chapter .shot.has-img img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .chapter .shot-cap{text-align:center;font-family:var(--scribble);font-size:21px}
 .chapter .try{display:block;text-align:right;margin-top:8px}
 .ch-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
@@ -720,16 +722,19 @@ const ME = {
       tags: ["React (Vite)", "Node.js", "Express", "MySQL", "Socket.io", "Tesseract OCR", "Qwen2.5-VL", "Meta LLaMA"], color: "linear-gradient(135deg,#0f766e,#14b8a6)",
       story: ["Rural ICUs often don't have a specialist on hand. e-Vilochan bridges that urban–rural gap with AI-powered remote ICU monitoring and real-time specialist connectivity.",
               "It reads bedside monitors with Tesseract OCR, turns them into clinical insights with vision-language models (Qwen2.5-VL, LLaMA), and pushes anomaly alerts over Socket.io. Monitoring latency stays under 3 seconds."],
+      img: "images/projects/e-vilochan.svg", imgAlt: "e-Vilochan remote ICU dashboard: live ECG, vitals read by OCR from a bedside monitor, an AI insight and an alert sent to the on-call doctor",
       shotCap: "vitals in, alerts out, under 3 seconds", link: "https://github.com/sahilmishra108" },
     { name: "DocuPilot", tagline: "your AI research assistant", years: "GenAI · RAG",
       tags: ["Python", "LangChain", "LangGraph", "Gemini API", "Streamlit", "RAG"], color: "linear-gradient(135deg,#1e3c72,#2a5298)",
       story: ["Literature reviews are mostly tab-hoarding. DocuPilot automates finding, understanding and writing up research papers.",
               "It's a RAG pipeline built with LangChain and LangGraph: arXiv search, PDF parsing, embeddings and multi-step reasoning with Gemini. Out come summaries, citations and a structured LaTeX report."],
+      img: "images/projects/docupilot.svg", imgAlt: "DocuPilot: arXiv papers being parsed, a chat summarising them, and the generated LaTeX report",
       shotCap: "40 open tabs → 1 LaTeX report", link: "https://github.com/sahilmishra108" },
     { name: "Brain Tumor Classifier", tagline: "deep learning for MRI diagnostics", years: "Deep Learning · 94% val acc",
       tags: ["Python", "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "Pandas", "NumPy"], color: "linear-gradient(135deg,#614385,#516395)",
       story: ["A classifier that helps automate MRI diagnostics, reaching 94% validation accuracy.",
               "It uses transfer learning on VGG19 in TensorFlow/Keras, with image preprocessing and augmentation, and is evaluated with a confusion matrix."],
+      img: "images/projects/brain-tumor.svg", imgAlt: "Brain MRI classifier: an MRI slice with a Grad-CAM heatmap, class probabilities and the validation confusion matrix",
       shotCap: "the confusion matrix, but not confused", link: "https://github.com/sahilmishra108" }
   ],
   libraryName: "MAIT Public Library",
@@ -885,7 +890,7 @@ function renderChapter() {
     <h3>${esc(p.name)}</h3><h4>${esc(p.tagline)}</h4>
     <div class="tags">${p.tags.map(esc).join(" · ")}</div>
     <div class="story">${p.story.map(s => `<p>${esc(s)}</p>`).join("")}</div>
-    <div class="shot" style="background:${p.color}">${p.img ? `<img src="${esc(p.img)}" alt="" style="max-width:100%;max-height:100%;border-radius:6px">` : "[ your screenshot here ]"}</div>
+    <div class="shot${p.img ? " has-img" : ""}" style="background:${p.color}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || p.name)}">` : "[ your screenshot here ]"}</div>
     <div class="shot-cap">${esc(p.shotCap)}</div>
     ${p.link ? `<a class="try" href="${esc(p.link)}" target="_blank" rel="noopener">Try it out</a>` : ""}`;
   const c = $("#chapter"); c.classList.remove("flip-in"); void c.offsetWidth; c.classList.add("flip-in");
