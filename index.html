@@ -725,11 +725,12 @@ const ME = {
       img: "images/projects/e-vilochan.svg", imgAlt: "e-Vilochan remote ICU dashboard: live ECG, vitals read by OCR from a bedside monitor, an AI insight and an alert sent to the on-call doctor",
       shotCap: "vitals in, alerts out, under 3 seconds", link: "https://github.com/sahilmishra108" },
     { name: "DocuPilot", tagline: "your AI research assistant", years: "GenAI · RAG",
-      tags: ["Python", "LangChain", "LangGraph", "Gemini API", "Streamlit", "RAG"], color: "linear-gradient(135deg,#1e3c72,#2a5298)",
-      story: ["Literature reviews are mostly tab-hoarding. DocuPilot automates finding, understanding and writing up research papers.",
-              "It's a RAG pipeline built with LangChain and LangGraph: arXiv search, PDF parsing, embeddings and multi-step reasoning with Gemini. Out come summaries, citations and a structured LaTeX report."],
+      tags: ["Python", "LangChain", "LangGraph", "FastAPI", "Groq", "FastEmbed", "Hybrid RAG", "LaTeX"], color: "linear-gradient(135deg,#1e3c72,#2a5298)",
+      story: ["Literature reviews are mostly tab-hoarding. DocuPilot turns one research question into a cited literature review: it finds papers on arXiv, reads their full text and writes them up.",
+              "A LangGraph pipeline plans searches, parses PDFs, summarises each paper and typesets a LaTeX report. Hybrid RAG (BM25 + embeddings, fused by reciprocal rank) answers follow-up questions with page-level citations, served from a FastAPI app with per-visitor limits."],
       img: "images/projects/docupilot.svg", imgAlt: "DocuPilot: arXiv papers being parsed, a chat summarising them, and the generated LaTeX report",
-      shotCap: "40 open tabs → 1 LaTeX report", link: "https://github.com/sahilmishra108" },
+      shotCap: "40 open tabs → 1 LaTeX report", link: "https://docupilot-6jbx.onrender.com",
+      code: "https://github.com/sahilmishra108/Docupilot" },
     { name: "Brain Tumor Classifier", tagline: "deep learning for MRI diagnostics", years: "Deep Learning · 94% val acc",
       tags: ["Python", "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "Pandas", "NumPy"], color: "linear-gradient(135deg,#614385,#516395)",
       story: ["A classifier that helps automate MRI diagnostics, reaching 94% validation accuracy.",
@@ -892,7 +893,7 @@ function renderChapter() {
     <div class="story">${p.story.map(s => `<p>${esc(s)}</p>`).join("")}</div>
     <div class="shot${p.img ? " has-img" : ""}" style="background:${p.color}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || p.name)}">` : "[ your screenshot here ]"}</div>
     <div class="shot-cap">${esc(p.shotCap)}</div>
-    ${p.link ? `<a class="try" href="${esc(p.link)}" target="_blank" rel="noopener">Try it out</a>` : ""}`;
+    ${p.link || p.code ? `<div class="try">${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}${p.link && p.code ? " · " : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Try it out</a>` : ""}</div>` : ""}`;
   const c = $("#chapter"); c.classList.remove("flip-in"); void c.offsetWidth; c.classList.add("flip-in");
   $("#chCount").textContent = `chapter ${ch + 1} / ${n}`;
   $("#prevCh").disabled = ch === 0;
