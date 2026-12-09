@@ -680,7 +680,7 @@ const ME = {
     { img: null, emoji: "🏥", color: "#4f9d8f", cap: "teaching ICUs to text doctors" },
     { img: null, emoji: "🚌", color: "#d08a3c", cap: "making buses less late, one model at a time" },
     { img: null, emoji: "📚", color: "#8e7dbe", cap: "reading papers so my agent doesn't have to" },
-    { img: null, emoji: "🧠", color: "#5b7fbf", cap: "94% accurate. the other 6% is vibes" }
+    { img: null, emoji: "🧠", color: "#5b7fbf", cap: "92% accurate, and it tells you when it isn't sure" }
   ],
   notesTitle: "Quick facts, scribbled on sticky notes. All verifiable, none hallucinated.",
   testimonials: [   // shown as sticky notes
@@ -731,12 +731,13 @@ const ME = {
       img: "images/projects/docupilot.svg", imgAlt: "DocuPilot: arXiv papers being parsed, a chat summarising them, and the generated LaTeX report",
       shotCap: "40 open tabs → 1 LaTeX report", link: "https://docupilot-6jbx.onrender.com",
       code: "https://github.com/sahilmishra108/Docupilot" },
-    { name: "Brain Tumor Classifier", tagline: "deep learning for MRI diagnostics", years: "Deep Learning · 94% val acc",
-      tags: ["Python", "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "Pandas", "NumPy"], color: "linear-gradient(135deg,#614385,#516395)",
-      story: ["A classifier that helps automate MRI diagnostics, reaching 94% validation accuracy.",
-              "It uses transfer learning on VGG19 in TensorFlow/Keras, with image preprocessing and augmentation, and is evaluated with a confusion matrix."],
-      img: "images/projects/brain-tumor.svg", imgAlt: "Brain MRI classifier: an MRI slice with a Grad-CAM heatmap, class probabilities and the validation confusion matrix",
-      shotCap: "the confusion matrix, but not confused", link: "https://github.com/sahilmishra108" }
+    { name: "NeuroScan", tagline: "brain tumor screening from MRI", years: "Deep Learning · 92% CV acc",
+      tags: ["Python", "TensorFlow", "EfficientNetV2", "ResNet50V2", "ONNX Runtime", "Scikit-learn", "OpenCV", "Flask"], color: "linear-gradient(135deg,#614385,#516395)",
+      story: ["Upload a brain MRI and NeuroScan says whether it sees a tumor, how sure it is, and where it looked, in a clinical-style viewer with case intake, a findings panel and a printable report.",
+              "An EfficientNetV2-S + ResNet50V2 ensemble, picked by cross-validating six pretrained networks, reaches 92% accuracy (VGG19 managed 88%). Heatmaps are exact class activation maps, and 8-bit ONNX models cut memory 4× so it runs free on a 512 MB server."],
+      img: "images/projects/brain-tumor.svg", imgAlt: "NeuroScan: an MRI slice with a heatmap over the tumor, the tumor probability and the model's findings",
+      shotCap: "here's the tumor, and here's how sure I am", link: "https://neuroscan-aqxo.onrender.com",
+      code: "https://github.com/sahilmishra108/Brain-Tumor-Classification-Using-Deep-Learning" }
   ],
   libraryName: "MAIT Public Library",
   libraryNote: "still haven't returned any of these. the exams took them.",
@@ -1047,7 +1048,7 @@ const BRAIN = [
   { k: ["who", "about", "yourself", "sahil", "intro"], a: "Sahil Mishra is a GenAI & applied ML enthusiast doing a B.Tech in AI & Data Science at MAIT, Delhi. He likes building AI things that help real people, ideally with chai in hand ☕" },
   { k: ["skill", "stack", "tech", "know", "language", "tools"], a: "Python, C++, C and SQL. On the ML side: PyTorch, TensorFlow, Scikit-learn, Hugging Face, LangChain, LangGraph and RAG. For shipping things: React, Node.js, Express, FastAPI, Streamlit, Tailwind and MySQL." },
   { k: ["experience", "work", "intern", "job", "iit", "bhu", "path"], a: "He's a Research Intern at IIT BHU (May–Aug 2026), working on a Smart Bus Transport system with the Andhra Pradesh Transport Department. Before that he was a Digital Health Intern at PATH (Sep 2025–Feb 2026)." },
-  { k: ["project", "built", "build", "vilochan", "docupilot", "tumor", "tumour"], a: "Three favourites: e-Vilochan, a Smart ICU (Top 20, Meta AI Challenge) · DocuPilot, an AI research assistant built on RAG · a Brain Tumor classifier with 94% validation accuracy. They're all in the project book on this page 📖" },
+  { k: ["project", "built", "build", "vilochan", "docupilot", "tumor", "tumour"], a: "Three favourites: e-Vilochan, a Smart ICU (Top 20, Meta AI Challenge) · DocuPilot, an AI research assistant built on RAG · NeuroScan, a brain tumor MRI screener at 92% accuracy, live with heatmaps. They're all in the project book on this page 📖" },
   { k: ["education", "college", "degree", "mait", "cgpa", "study", "university"], a: "B.Tech in AI & Data Science at Maharaja Agrasen Institute of Technology, Delhi (2022–2026), with a CGPA of 8.53/10." },
   { k: ["cert", "oracle", "oci", "proof"], a: "He's an OCI Certified Generative AI Professional (Oracle University, Aug 2025, valid till Aug 2027) and a Top 20 Finalist of the UNLEASH LLM Innovation Challenge 2026 (with Meta). All his certificates, including IIT BHU and PATH, sit in the \"Credentials, simply explained\" section. Hit view≫ to open any of them." },
   { k: ["hobby", "fun", "free", "like", "love"], a: "Reading papers so his agents don't have to, tinkering with LLMs at 3am, and drinking an unreasonable amount of chai." },
