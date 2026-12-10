@@ -113,6 +113,34 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 .polaroid:nth-child(odd){transform:rotate(-4deg)} .polaroid:nth-child(even){transform:rotate(3deg)}
 .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
 .polaroid .img{height:176px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;background-size:cover;background-position:center}
+/* animated project scenes inside polaroids */
+.polaroid .img svg{width:100%;height:100%;display:block}
+.pa *{transform-box:fill-box}
+.pa-ecg{stroke-dasharray:38 62;animation:paEcg 2.2s linear infinite}
+@keyframes paEcg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.pa-heart{transform-origin:center;animation:paBeat 1.1s ease-in-out infinite}
+@keyframes paBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(.95)}45%{transform:scale(1.12)}}
+.pa-blink{animation:paBlink 1.1s steps(2) infinite}
+@keyframes paBlink{50%{opacity:.35}}
+.pa-cloud{animation:paDrift 9s linear infinite}
+.pa-cloud.b{animation-duration:14s;animation-delay:-6s}
+@keyframes paDrift{from{transform:translateX(110px)}to{transform:translateX(-70px)}}
+.pa-lane{stroke-dasharray:8 8;animation:paLane .45s linear infinite}
+@keyframes paLane{to{stroke-dashoffset:16}}
+.pa-bus{animation:paBob .35s ease-in-out infinite alternate}
+@keyframes paBob{to{transform:translateY(-1.2px)}}
+.pa-wheel{transform-origin:center;animation:paSpin .6s linear infinite}
+@keyframes paSpin{to{transform:rotate(360deg)}}
+.pa-lens{animation:paScan 4s ease-in-out infinite}
+@keyframes paScan{0%,100%{transform:translate(0,0)}25%{transform:translate(24px,0)}50%{transform:translate(24px,16px)}75%{transform:translate(0,16px)}}
+.pa-line{animation:paHi 4s ease-in-out infinite}
+@keyframes paHi{0%,100%{fill:#d8d2ea}12%{fill:#f5c84c}28%{fill:#d8d2ea}}
+.pa-tick{transform-origin:center;animation:paTick 4s ease-out infinite}
+@keyframes paTick{0%,70%{transform:scale(0);opacity:0}80%{transform:scale(1.2);opacity:1}90%,100%{transform:scale(1);opacity:1}}
+.pa-sweep{animation:paSweep 2.6s ease-in-out infinite alternate}
+@keyframes paSweep{to{transform:translateY(46px)}}
+.pa-hot{transform-origin:center;animation:paHot 1.6s ease-in-out infinite}
+@keyframes paHot{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
 .polaroid .cap{margin-top:8px;min-height:40px;line-height:1.05;text-align:center;font-family:var(--scribble);font-size:20px}
 
 /* =========================================================
@@ -677,10 +705,11 @@ const ME = {
   ],
   quote: ["attention is all you need", "— Vaswani et al., and also my inbox"],
   photos: [  // put an image URL in `img` (e.g. "me.jpg") or leave null for a coloured placeholder
-    { img: "images/projects/e-vilochan.jpg", emoji: "🏥", color: "#4f9d8f", cap: "teaching ICUs to text doctors" },
-    { img: null, emoji: "🚌", color: "#d08a3c", cap: "making buses less late, one model at a time" },
-    { img: "images/projects/docupilot.jpg", emoji: "📚", color: "#8e7dbe", cap: "reading papers so my agent doesn't have to" },
-    { img: "images/projects/neuroscan.jpg", emoji: "🧠", color: "#5b7fbf", cap: "92% accurate, and it tells you when it isn't sure" }
+    // `art` picks an animated scene from PHOTO_ART below; `img` (a photo) wins if both are set
+    { img: null, art: "icu", emoji: "🏥", color: "#4f9d8f", cap: "teaching ICUs to text doctors" },
+    { img: null, art: "bus", emoji: "🚌", color: "#d08a3c", cap: "making buses less late, one model at a time" },
+    { img: null, art: "papers", emoji: "📚", color: "#8e7dbe", cap: "reading papers so my agent doesn't have to" },
+    { img: null, art: "brain", emoji: "🧠", color: "#5b7fbf", cap: "92% accurate, and it tells you when it isn't sure" }
   ],
   notesTitle: "Quick facts, scribbled on sticky notes. All verifiable, none hallucinated.",
   testimonials: [   // shown as sticky notes
@@ -824,9 +853,63 @@ $("#napkin").innerHTML = ME.contacts.map(([i, l, h]) =>
 $("#quote").innerHTML = `" ${esc(ME.quote[0])} "<br><small>${esc(ME.quote[1])}</small>`;
 
 /* ---- photos ---- */
+const PHOTO_ART = {
+  // e-Vilochan: bedside monitor with a live ECG trace and a beating heart
+  icu: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="ICU monitor with a live heartbeat">
+    <rect width="100" height="100" fill="#123c3a"/>
+    <rect x="10" y="14" width="80" height="54" rx="5" fill="#0a1d1c" stroke="#5fd0bd" stroke-width="1.5"/>
+    <g stroke="#1d4441" stroke-width=".5"><path d="M10 31H90M10 48H90M30 14V68M50 14V68M70 14V68"/></g>
+    <text x="15" y="24" font-size="6.5" font-family="monospace" fill="#5ff5c8">HR <tspan class="pa-blink">78</tspan></text>
+    <text x="58" y="24" font-size="6.5" font-family="monospace" fill="#7fd3ff">SpO2 97</text>
+    <polyline points="12,48 28,48 32,44 35,48 40,48 43,30 47,60 50,48 56,48 60,42 64,48 88,48" fill="none" stroke="#5ff5c8" stroke-opacity=".2" stroke-width="1.6"/>
+    <polyline class="pa-ecg" pathLength="100" points="12,48 28,48 32,44 35,48 40,48 43,30 47,60 50,48 56,48 60,42 64,48 88,48" fill="none" stroke="#5ff5c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="46" y="68" width="8" height="6" fill="#5fd0bd"/>
+    <path class="pa-heart" d="M50 94C38 86 38 77 45 77C48 77 50 80 50 80C50 80 52 77 55 77C62 77 62 86 50 94Z" fill="#ff5c7a"/>
+  </svg>`,
+  // Smart Bus: a bus cruising down a road while clouds drift by
+  bus: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A bus driving along a road">
+    <defs><linearGradient id="paSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b25c"/><stop offset="1" stop-color="#fbd79a"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#paSky)"/>
+    <circle cx="80" cy="20" r="9" fill="#fff3c4"/>
+    <g class="pa-cloud" fill="#fff" opacity=".9"><ellipse cx="10" cy="22" rx="10" ry="4"/><ellipse cx="15" cy="19" rx="6" ry="4"/></g>
+    <g class="pa-cloud b" fill="#fff" opacity=".7"><ellipse cx="10" cy="36" rx="8" ry="3"/><ellipse cx="14" cy="34" rx="5" ry="3"/></g>
+    <rect y="74" width="100" height="26" fill="#3d3d47"/>
+    <line class="pa-lane" x1="0" y1="88" x2="100" y2="88" stroke="#f4e3a1" stroke-width="2"/>
+    <g class="pa-bus">
+      <rect x="20" y="44" width="60" height="28" rx="5" fill="#2f6fd6"/>
+      <rect x="20" y="62" width="60" height="4" fill="#f4c542"/>
+      <g fill="#cfe6ff"><rect x="25" y="48" width="10" height="9" rx="1.5"/><rect x="38" y="48" width="10" height="9" rx="1.5"/><rect x="51" y="48" width="10" height="9" rx="1.5"/><rect x="64" y="48" width="12" height="12" rx="1.5"/></g>
+      <circle cx="79" cy="66" r="1.6" fill="#fff6b0"/>
+      <g class="pa-wheel"><circle cx="34" cy="72" r="6" fill="#1b1b22"/><circle cx="34" cy="72" r="2.4" fill="#bbb"/><line x1="34" y1="67" x2="34" y2="77" stroke="#888" stroke-width="1"/></g>
+      <g class="pa-wheel"><circle cx="66" cy="72" r="6" fill="#1b1b22"/><circle cx="66" cy="72" r="2.4" fill="#bbb"/><line x1="66" y1="67" x2="66" y2="77" stroke="#888" stroke-width="1"/></g>
+    </g>
+  </svg>`,
+  // DocuPilot: a magnifier reading through a stack of papers, then a tick
+  papers: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A magnifying glass reading research papers">
+    <rect width="100" height="100" fill="#4b3f78"/>
+    <rect x="26" y="20" width="50" height="64" rx="2" fill="#bdb4dc" transform="rotate(-8 51 52)"/>
+    <rect x="25" y="18" width="50" height="64" rx="2" fill="#d4cdea" transform="rotate(5 50 50)"/>
+    <rect x="24" y="16" width="52" height="66" rx="2" fill="#fbfaff"/>
+    <rect x="30" y="22" width="30" height="4" rx="1" fill="#6b5aa8"/>
+    <g><rect class="pa-line" x="30" y="32" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:.4s" x="30" y="38" width="36" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:.8s" x="30" y="44" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:1.6s" x="30" y="50" width="34" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:2s" x="30" y="56" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:2.4s" x="30" y="62" width="28" height="2.6" rx="1"/></g>
+    <g class="pa-lens"><circle cx="38" cy="40" r="9" fill="#fff" fill-opacity=".25" stroke="#2c2350" stroke-width="2.6"/><line x1="44.5" y1="46.5" x2="52" y2="54" stroke="#2c2350" stroke-width="3.4" stroke-linecap="round"/></g>
+    <g class="pa-tick"><circle cx="70" cy="76" r="8" fill="#38c172"/><path d="M66 76l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`,
+  // NeuroScan: a brain being scanned, with a pulsing hotspot
+  brain: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A brain being scanned, with a highlighted region">
+    <defs><radialGradient id="paHot"><stop offset="0" stop-color="#ffe14d"/><stop offset=".5" stop-color="#ff7a3d" stop-opacity=".85"/><stop offset="1" stop-color="#ff3d3d" stop-opacity="0"/></radialGradient>
+      <linearGradient id="paBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3ff" stop-opacity="0"/><stop offset="1" stop-color="#7fe3ff" stop-opacity=".75"/></linearGradient></defs>
+    <rect width="100" height="100" fill="#1a2747"/>
+    <path d="M50 24C38 20 23 28 24 43C19 52 24 65 34 67C38 75 48 75 50 71C52 75 62 75 66 67C76 65 81 52 76 43C77 28 62 20 50 24Z" fill="#c9d6f5" stroke="#e8eeff" stroke-width="1.4"/>
+    <g fill="none" stroke="#8ea3d8" stroke-width="1.3" stroke-linecap="round"><path d="M50 26V70"/><path d="M36 34C41 38 33 43 38 48"/><path d="M64 34C59 38 67 43 62 48"/><path d="M31 56C37 53 39 60 44 57"/><path d="M69 56C63 53 61 60 56 57"/><path d="M43 30C46 36 41 41 45 45"/><path d="M57 30C54 36 59 41 55 45"/></g>
+    <circle class="pa-hot" cx="63" cy="41" r="9" fill="url(#paHot)"/>
+    <g class="pa-sweep"><rect x="18" y="14" width="64" height="10" fill="url(#paBeam)"/><rect x="18" y="23" width="64" height="1.2" fill="#bff3ff"/></g>
+    <text x="50" y="90" text-anchor="middle" font-size="8" font-family="monospace" fill="#7fe3ff">92%</text>
+  </svg>`
+};
 $("#polaroids").innerHTML = ME.photos.map(p => `
   <div class="polaroid">
-    <div class="img" style="${p.img ? `background-image:url('${esc(p.img)}')` : `background:${p.color}`}">${p.img ? "" : p.emoji}</div>
+    <div class="img" style="${p.img ? `background-image:url('${esc(p.img)}')` : `background:${p.color}`}">${p.img ? "" : (PHOTO_ART[p.art] || p.emoji)}</div>
     <div class="cap">${esc(p.cap)}</div>
   </div>`).join("");
 
