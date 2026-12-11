@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 Return JSON: {"chill": [3 strings], "casual": [3 strings]}.
 - "chill": very relaxed, lowercase, slangy, a bit funny. Line 1 greets and says the name Sahil. Each line under 110 characters.
 - "casual": friendly and warm with light humour, normal capitalisation. Line 1 greets and says the name Sahil. Each line under 200 characters.
-- Use only these facts; never invent jobs, numbers, awards or skills. No hashtags, no HTML, no markdown, at most one emoji per version.
+- Use only these facts; never invent jobs, numbers, awards or skills, and describe his role exactly as the facts do (he designed the architecture of MANOPATH; he did not build it). No hashtags, no HTML, no markdown, at most one emoji per version.
 Facts:
 ${FACTS}` },
         { role: "user", content: `Write a brand-new version. Today's theme to lean on: ${angle}. Random seed: ${Math.random().toString(36).slice(2, 8)}.` },
