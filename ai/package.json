@@ -1,0 +1,7 @@
+{
+  "name": "sahil-portfolio-ai",
+  "private": true,
+  "type": "module",
+  "description": "Groq-powered intro and chatbot for sahilmishra108.github.io (Vercel serverless functions).",
+  "engines": { "node": ">=20" }
+}

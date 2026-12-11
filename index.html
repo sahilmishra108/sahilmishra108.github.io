@@ -870,6 +870,10 @@ function paintDate() {
 paintDate();
 setInterval(paintDate, 30000);
 
+/* ---- AI backend (Groq, via the Vercel functions in ai/) ----
+   Leave empty to switch the AI off: the hand-written intro and keyword bot are used instead. */
+const AI_API = "";
+
 /* ---- tone slider ---- */
 const tones = ["chill", "casual", "ats"];
 function setTone(i) {
@@ -886,6 +890,26 @@ function setTone(i) {
 $("#tone").addEventListener("input", e => setTone(e.target.value));
 document.querySelectorAll(".tone button").forEach(b => b.onclick = () => setTone(b.dataset.t));
 setTone(1);
+
+/* ---- a fresh AI-written intro on every visit; the hand-written one stays if the AI is slow or down ---- */
+const escHTML = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const decorateIntro = lines => lines.map((l, i) => {
+  let h = escHTML(i === 0 ? l.replace(/👋/g, "").trim() : l).replace(/\bsahil\b/i, m => `<b>${m}</b>`);
+  return i === 0 ? h + ' <span class="wave">👋</span>' : h;
+});
+async function loadAiIntro() {
+  if (!AI_API) return;
+  try {
+    const r = await fetch(AI_API + "/intro", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return;
+    const j = await r.json();
+    ME.intro.chill = decorateIntro(j.chill);
+    ME.intro.casual = decorateIntro(j.casual);
+    const cur = +$("#tone").value;
+    if (cur !== 2) setTone(cur);
+  } catch { /* keep the hand-written intro */ }
+}
+loadAiIntro();
 $("#penNote").textContent = ME.penNote;
 $("#pfpImg").src = ME.photo;
 $("#pfpCap").textContent = ME.photoCap;
@@ -1225,10 +1249,10 @@ function say(text, who) {
   const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
   $("#aiLog").appendChild(m); $("#aiLog").scrollTop = 1e9; return m;
 }
-function botReply(text, withCv, withContact) {
+function botReply(reply, withCv, withContact) {   // reply: a string, or a promise of one
   const t = document.createElement("div"); t.className = "msg bot typing"; t.innerHTML = "<span></span><span></span><span></span>";
   $("#aiLog").appendChild(t); $("#aiLog").scrollTop = 1e9;
-  setTimeout(() => {
+  Promise.all([Promise.resolve(reply), new Promise(r => setTimeout(r, 500 + Math.random() * 500))]).then(([text]) => {
     t.className = "msg bot"; t.textContent = "";
     const out = document.createElement("span"); t.appendChild(out);
     let i = 0; const iv = setInterval(() => {      // stream it like a real LLM
@@ -1252,9 +1276,24 @@ function botReply(text, withCv, withContact) {
         }
       }
     }, calm ? 0 : 14);
-  }, 500 + Math.random() * 500);
+  });
 }
-function ask(q) { if (!q.trim()) return; say(q, "me"); const r = think(q); botReply(r.a, r.cv, r.contact); }
+const chatHistory = [];
+async function aiAnswer(q, fallback) {
+  if (!AI_API) return fallback;
+  chatHistory.push({ role: "user", content: q });
+  try {
+    const r = await fetch(AI_API + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHistory.slice(-10) }), signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(r.status);
+    const { reply } = await r.json();
+    chatHistory.push({ role: "assistant", content: reply });
+    return reply;
+  } catch { chatHistory.pop(); return fallback; }
+}
+// The AI writes the answer; the keyword match still decides whether to add resume or contact buttons,
+// and is the answer whenever the AI can't be reached.
+function ask(q) { if (!q.trim()) return; say(q, "me"); const r = think(q); botReply(aiAnswer(q, r.a), r.cv, r.contact); }
 
 $("#aiChips").innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join("");
 $("#aiChips").onclick = e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
