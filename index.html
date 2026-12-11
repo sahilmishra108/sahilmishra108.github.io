@@ -142,6 +142,12 @@ hr.rule{border:0;border-top:3px solid #c3c3c8;margin:56px 0}
 @keyframes paSweep{to{transform:translateY(46px)}}
 .pa-hot{transform-origin:center;animation:paHot 1.6s ease-in-out infinite}
 @keyframes paHot{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+.pa-rise{stroke-dasharray:100;animation:paRise 3.2s ease-in-out infinite}
+@keyframes paRise{0%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+.pa-spark{transform-origin:center;animation:paSpark 3.2s ease-in-out infinite}
+@keyframes paSpark{0%,45%{transform:scale(0) rotate(0);opacity:0}60%{transform:scale(1.3) rotate(45deg);opacity:1}75%,100%{transform:scale(1) rotate(90deg);opacity:1}}
+.pa-lift{animation:paLift 1.4s ease-in-out infinite}
+@keyframes paLift{0%,100%{transform:translateY(26px)}45%,55%{transform:translateY(0)}}
 .polaroid .cap{margin-top:8px;min-height:40px;line-height:1.05;text-align:center;font-family:var(--scribble);font-size:20px}
 
 /* =========================================================
@@ -709,6 +715,8 @@ const ME = {
     // `art` picks an animated scene from PHOTO_ART below; `img` (a photo) wins if both are set
     { img: null, art: "icu", emoji: "🏥", color: "#4f9d8f", cap: "teaching ICUs to text doctors" },
     { img: null, art: "bus", emoji: "🚌", color: "#d08a3c", cap: "making buses less late, one model at a time" },
+    { img: null, art: "career", emoji: "🚀", color: "#6d4fc2", cap: "my resume got an AI strategist before I did" },
+    { img: null, art: "gym", emoji: "🏋️", color: "#0e7490", cap: "a robot coach that counts my reps (and my excuses)" },
     { img: null, art: "papers", emoji: "📚", color: "#8e7dbe", cap: "reading papers so my agent doesn't have to" },
     { img: null, art: "brain", emoji: "🧠", color: "#5b7fbf", cap: "92% accurate, and it tells you when it isn't sure" }
   ],
@@ -755,6 +763,20 @@ const ME = {
       img: "images/projects/e-vilochan.jpg", imgAlt: "e-Vilochan patient dashboard: heart-rate and SpO2 trend charts above the log of vitals read from the bedside monitor",
       shotCap: "vitals in, alerts out, under 3 seconds", link: "https://e-vilochan-frontend.onrender.com/",
       code: "https://github.com/sahilmishra108/e-Vilochan" },
+    { name: "Vyora", tagline: "the AI career coach", years: "GenAI · Full-stack",
+      tags: ["Next.js 15", "React 19", "Tailwind + shadcn/ui", "Clerk", "Prisma", "Neon Postgres", "Groq / Mistral", "Inngest"], color: "linear-gradient(135deg,#6d28d9,#14b8a6)",
+      story: ["Job hunting means juggling a resume, cover letters, interview prep and a spreadsheet of applications. Vyora puts all of it in one place, with an AI strategist in your corner.",
+              "It builds ATS-friendly resumes with AI suggestions and PDF export, tailors cover letters to a job description, runs mock interviews with feedback and a performance trend, and tracks every application. Industry salary and skill insights refresh weekly through background jobs, and the UI speaks English, Hindi and Spanish."],
+      img: "images/projects/vyora.jpg", imgAlt: "Vyora home page: \"Your next career move, planned by AI\" beside a dashboard with resume ATS score, interview readiness and top skills",
+      shotCap: "resume, cover letter, interview: sorted", link: "https://saarthi-ze3m.vercel.app",
+      code: "https://github.com/sahilmishra108/saarthi" },
+    { name: "FitMate", tagline: "your AI personal trainer", years: "GenAI · Voice · हिंदी",
+      tags: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Clerk", "TiDB (MySQL)", "Groq", "Web Speech API"], color: "linear-gradient(135deg,#0e7490,#ff6b2c)",
+      story: ["Most workout apps hand you a template. In FitMate, Coach Titan, an animated robot coach, asks eight quick questions by voice or text, then writes a weekly workout split, a diet plan with calories and macros, and recovery tips around your goal, equipment and injuries.",
+              "Speech recognition and text-to-speech run in the browser, plans come from an LLM on Groq and are saved per user in TiDB, and the whole app switches between English and Hindi, down to the coach's voice and the plan itself."],
+      img: "images/projects/fitmate.jpg", imgAlt: "FitMate home page: \"Train harder. Recover faster. Get stronger.\" beside the FitMate muscle robot with heart-rate and rep counters",
+      shotCap: "8 questions in, a full week of training out", link: "https://fitmate-five.vercel.app",
+      code: "https://github.com/sahilmishra108/fitmate" },
     { name: "DocuPilot", tagline: "your AI research assistant", years: "GenAI · RAG",
       tags: ["Python", "LangChain", "LangGraph", "FastAPI", "Groq", "FastEmbed", "Hybrid RAG", "LaTeX"], color: "linear-gradient(135deg,#1e3c72,#2a5298)",
       story: ["Literature reviews are mostly tab-hoarding. DocuPilot turns one research question into a cited literature review: it finds papers on arXiv, reads their full text and writes them up.",
@@ -895,6 +917,29 @@ const PHOTO_ART = {
     <g><rect class="pa-line" x="30" y="32" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:.4s" x="30" y="38" width="36" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:.8s" x="30" y="44" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:1.6s" x="30" y="50" width="34" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:2s" x="30" y="56" width="40" height="2.6" rx="1"/><rect class="pa-line" style="animation-delay:2.4s" x="30" y="62" width="28" height="2.6" rx="1"/></g>
     <g class="pa-lens"><circle cx="38" cy="40" r="9" fill="#fff" fill-opacity=".25" stroke="#2c2350" stroke-width="2.6"/><line x1="44.5" y1="46.5" x2="52" y2="54" stroke="#2c2350" stroke-width="3.4" stroke-linecap="round"/></g>
     <g class="pa-tick"><circle cx="70" cy="76" r="8" fill="#38c172"/><path d="M66 76l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>`,
+  // Vyora: a career line climbing toward a guiding spark
+  career: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A career trajectory rising toward a spark">
+    <defs><linearGradient id="paV" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>
+    <rect width="100" height="100" fill="#1d1440"/>
+    <g stroke="#2f2560" stroke-width=".6"><path d="M12 80H90M12 62H90M12 44H90M12 26H90"/></g>
+    <g fill="#3b2f78"><rect x="18" y="66" width="8" height="14" rx="1"/><rect x="34" y="58" width="8" height="22" rx="1"/><rect x="50" y="48" width="8" height="32" rx="1"/><rect x="66" y="36" width="8" height="44" rx="1"/></g>
+    <polyline points="14,76 30,68 44,62 56,48 70,40 82,22" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+    <polyline class="pa-rise" pathLength="100" points="14,76 30,68 44,62 56,48 70,40 82,22" fill="none" stroke="url(#paV)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="pa-spark" d="M82 12L84.5 19.5L92 22L84.5 24.5L82 32L79.5 24.5L72 22L79.5 19.5Z" fill="#fde68a"/>
+    <text x="14" y="94" font-size="7" font-family="monospace" fill="#c4b5fd">ATS 92 ▲</text>
+  </svg>`,
+  // FitMate: a barbell going up and down with a live rep counter
+  gym: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A barbell being lifted with a rep counter">
+    <rect width="100" height="100" fill="#0b2530"/>
+    <g fill="#ff6b2c" opacity=".18"><path d="M0 70L30 0H38L8 70Z"/><path d="M62 100L92 30H100L70 100Z"/></g>
+    <rect x="8" y="84" width="84" height="4" rx="2" fill="#123b47"/>
+    <g class="pa-lift">
+      <rect x="16" y="45" width="68" height="3" rx="1.5" fill="#cfe9f0"/>
+      <rect x="14" y="34" width="7" height="25" rx="2" fill="#22d3ee"/><rect x="22" y="37" width="5" height="19" rx="2" fill="#0891b2"/>
+      <rect x="79" y="34" width="7" height="25" rx="2" fill="#22d3ee"/><rect x="73" y="37" width="5" height="19" rx="2" fill="#0891b2"/>
+    </g>
+    <text x="50" y="22" text-anchor="middle" font-size="11" font-weight="bold" font-family="monospace" fill="#22d3ee">REP <tspan class="pa-blink">12</tspan>/12</text>
   </svg>`,
   // NeuroScan: a brain being scanned, with a pulsing hotspot
   brain: `<svg class="pa" viewBox="0 0 100 100" role="img" aria-label="A brain being scanned, with a highlighted region">
@@ -1131,9 +1176,9 @@ const BRAIN = [
   { k: ["contact", "email", "mail", "reach", "phone", "number", "call", "whatsapp", "linkedin", "github", "hire", "connect"], a: "Here's how to reach Sahil:\n✉ Email: sahilkrmishra108@gmail.com\n📞 Phone: +91 87088 78446\n💼 LinkedIn: linkedin.com/in/sahil-mishra-108\nHe replies faster than a cold start ⚡", contact: true },
   { k: ["hi", "hello", "hey", "yo", "sup", "namaste"], a: "hey hey 👋 I'm Sahil's tiny AI sidekick. Ask me about his skills, experience, projects, or how to reach him." },
   { k: ["who", "about", "yourself", "sahil", "intro"], a: "Sahil Mishra is a GenAI & applied ML enthusiast doing a B.Tech in AI & Data Science at MAIT, Delhi. He likes building AI things that help real people, ideally with chai in hand ☕" },
-  { k: ["skill", "stack", "tech", "know", "language", "tools"], a: "Python, C++, C and SQL. On the ML side: PyTorch, TensorFlow, Scikit-learn, Hugging Face, LangChain, LangGraph and RAG. For shipping things: React, Node.js, Express, FastAPI, Streamlit, Tailwind and MySQL." },
+  { k: ["skill", "stack", "tech", "know", "language", "tools"], a: "Python, C++, C and SQL. On the ML side: PyTorch, TensorFlow, Scikit-learn, Hugging Face, LangChain, LangGraph and RAG. For shipping things: React, Next.js, Node.js, Express, FastAPI, Streamlit, Tailwind and MySQL." },
   { k: ["experience", "work", "intern", "job", "iit", "bhu", "path"], a: "He's a Research Intern at IIT BHU (May–Aug 2026), working on a Smart Bus Transport system with the Andhra Pradesh Transport Department. Before that he was a Digital Health Intern at PATH (Sep 2025–Feb 2026)." },
-  { k: ["project", "built", "build", "vilochan", "docupilot", "tumor", "tumour"], a: "Three favourites: e-Vilochan, a Smart ICU (Top 20, Meta AI Challenge) · DocuPilot, an AI research assistant built on RAG · NeuroScan, a brain tumor MRI screener at 92% accuracy, live with heatmaps. They're all in the project book on this page 📖" },
+  { k: ["project", "built", "build", "vilochan", "docupilot", "tumor", "tumour", "vyora", "fitmate", "fitness", "gym", "career"], a: "Five favourites: e-Vilochan, a Smart ICU (Top 20, Meta AI Challenge) · Vyora, an AI career coach for resumes, cover letters and mock interviews · FitMate, an AI personal trainer with a voice robot coach that speaks English and Hindi · DocuPilot, an AI research assistant built on RAG · NeuroScan, a brain tumor MRI screener at 92% accuracy. They're all in the project book on this page 📖" },
   { k: ["education", "college", "degree", "mait", "cgpa", "study", "university"], a: "B.Tech in AI & Data Science at Maharaja Agrasen Institute of Technology, Delhi (2022–2026), with a CGPA of 8.53/10." },
   { k: ["cert", "oracle", "oci", "proof"], a: "He's an OCI Certified Generative AI Professional (Oracle University, Aug 2025, valid till Aug 2027) and a Top 20 Finalist of the UNLEASH LLM Innovation Challenge 2026 (with Meta). All his certificates, including IIT BHU and PATH, sit in the \"Credentials, simply explained\" section. Hit view≫ to open any of them." },
   { k: ["hobby", "fun", "free", "like", "love"], a: "Reading papers so his agents don't have to, tinkering with LLMs at 3am, and drinking an unreasonable amount of chai." },
