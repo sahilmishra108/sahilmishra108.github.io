@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   }
   try {
     const reply = await groq({
-      model: "llama-3.3-70b-versatile",
+      models: ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"],
       temperature: 0.6,
       maxTokens: 220,
       messages: [{ role: "system", content: SYSTEM }, ...history],

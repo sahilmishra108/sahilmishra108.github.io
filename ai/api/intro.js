@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   const angle = ANGLES[Math.floor(Math.random() * ANGLES.length)];
   try {
     const out = await groq({
-      model: "llama-3.1-8b-instant",
+      models: ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "llama-3.1-8b-instant"],
       temperature: 1.0,
       maxTokens: 400,
       json: true,
@@ -36,7 +36,7 @@ ${FACTS}` },
         { role: "user", content: `Write a brand-new version. Today's theme to lean on: ${angle}. Random seed: ${Math.random().toString(36).slice(2, 8)}.` },
       ],
     });
-    const j = JSON.parse(out);
+    const j = JSON.parse(out.replace(/^```(?:json)?\s*|\s*```$/g, ""));
     const chill = clean(j.chill), casual = clean(j.casual);
     if (!chill || !casual) throw new Error("bad shape");
     res.setHeader("Cache-Control", "no-store");
