@@ -249,7 +249,7 @@ $("#navLinks").onclick = () => menu(false);
 $("#heroAsk").onclick = () => { if (!$("#aiPanel").classList.contains("open")) $("#aiFab").click(); };
 
 /* ---------------- scroll: progress, nav, timeline ---------------- */
-const links = $$("#navLinks a");
+const links = $$('#navLinks a[href^="#"]');
 let queued = false;
 function onScroll() {
   queued = false;
