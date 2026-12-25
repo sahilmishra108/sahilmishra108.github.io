@@ -51,7 +51,7 @@
   $(".doors").addEventListener("pointerleave", leave);
 
   /* going in and out */
-  const page = [$("main"), $("footer")];   // the menu, the cord and the chat stay in reach
+  const page = [$("main"), $("footer")];   // the menu and the chat stay in reach
   let inside = -1, timer = 0;
   const hole = i => {   // the doorway, as a clip shape
     const r = doors[i].querySelector(".way").getBoundingClientRect();

@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>try{if(localStorage.getItem("room")==="lit")document.documentElement.className="lit"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahil Mishra · AI/ML Engineer</title>
 <meta name="description" content="Sahil Mishra, AI/ML Engineer: Research Intern at IIT (BHU) for APSRTC, ex-Digital Health Intern at PATH, Top 20 at the UNLEASH LLM Challenge (Meta × IndiaAI). Projects, live demos and code.">
@@ -21,11 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body>
 <div id="progress"></div>
-<button type="button" class="cord" id="cord" aria-pressed="false" aria-label="Room light"><i></i><b></b><span>pull</span></button>
 
 <header class="nav">
   <a class="logo" href="#top">Sahil Mishra</a>
@@ -38,7 +36,7 @@
 
 <main>
   <section class="hero" id="top">
-    <div class="sky" aria-hidden="true"><span class="sun"></span>
+    <div class="sky" aria-hidden="true">
       <svg class="skyline" viewBox="0 0 640 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
         <path class="far" d="M0 200V168H34V150H62V168H96V142H128V164H168V150H196V170H300V152H330V138H352V160H398V148H420V166H540V120H566V104H590V132H612V116H640V200Z"/>
         <path d="M84 200L90 66H96V58H92L95 30H99V24H97L99 6H103L105 24H103V30H107L110 58H106V66H112L118 200Z"/><path d="M87 104H115V109H87ZM85 142H117V147H85Z"/>
@@ -46,6 +44,7 @@
         <path fill-rule="evenodd" d="M404 200V98H398V90H402V80H410V72H420V64H468V72H478V80H486V90H490V98H484V200H464V136Q464 114 444 114Q424 114 424 136V200Z"/>
         <path d="M20 200Q18 180 32 178Q36 166 48 172Q62 168 62 182Q74 184 72 200ZM346 200Q344 184 358 182Q364 172 376 180Q390 178 388 200ZM500 200Q500 182 514 182Q520 170 534 178Q548 176 548 190Q556 192 554 200Z"/>
       </svg>
+      <div class="fig"><span class="sun"></span><img class="me" src="images/me/me.webp" width="1400" height="1229" alt="" fetchpriority="high"></div>
     </div>
     <div class="hero-in">
       <p class="dot rise">AI / ML Engineer</p>
@@ -125,19 +124,23 @@
       <h2 class="huge" data-in>Have an idea? <span>Let's make it real.</span></h2>
       <form class="idea" id="idea" data-in><label class="field"><span>Dear Sahil,</span><input required placeholder="your idea, in one line" aria-label="your idea"></label><button class="btn primary">Send</button></form>
       <div class="links" id="links" data-in></div>
-      <p class="quote" id="quote" data-in></p>
+      <div class="words" data-in>
+        <p class="quote" id="quote"></p>
+        <blockquote class="poem">
+          <p><span>There is freedom waiting for you,</span> <span>on the breezes of the sky,</span><br>
+             <span>And you ask “What if I fall?”</span> <span>Oh but my darling,</span>
+             <b>What if you fly?</b></p>
+          <cite>Erin Hanson</cite>
+        </blockquote>
+      </div>
+      <figure class="sign" id="sign">
+        <video muted playsinline preload="metadata" poster="images/me/sign.jpg" width="1254" height="806" aria-label="Sahil, in a navy suit, signs his name on a sheet of glass in front of the camera"><source src="images/me/sign.mp4" type="video/mp4"></video>
+        <button type="button" class="btn" hidden>Play again</button>
+      </figure>
     </div>
   </section>
 </main>
-<footer>
-  <blockquote class="poem" data-in>
-    <p><span>There is freedom waiting for you,</span> <span>on the breezes of the sky,</span><br>
-       <span>And you ask “What if I fall?”</span> <span>Oh but my darling,</span>
-       <b>What if you fly?</b></p>
-    <cite>Erin Hanson</cite>
-  </blockquote>
-  <div id="foot"></div>
-</footer>
+<footer><div id="foot"></div></footer>
 
 <div class="np" id="np" aria-live="polite">
   <div id="npVideo"></div>
@@ -155,12 +158,12 @@
   <form id="aiForm"><input id="aiInput" placeholder="ask me anything about Sahil…" autocomplete="off"><button>➤</button></form>
 </div>
 
-<script src="assets/data.js?v=15"></script>
-<script src="assets/art.js?v=15"></script>
-<script src="assets/app.js?v=15"></script>
-<script src="assets/doors.js?v=15"></script>
-<script src="assets/chat.js?v=15"></script>
-<script src="assets/light.js?v=15"></script>
-<script src="assets/fx.js?v=15"></script>
+<script src="assets/data.js?v=17"></script>
+<script src="assets/art.js?v=17"></script>
+<script src="assets/app.js?v=17"></script>
+<script src="assets/doors.js?v=17"></script>
+<script src="assets/chat.js?v=17"></script>
+<script src="assets/light.js?v=17"></script>
+<script src="assets/fx.js?v=17"></script>
 </body>
 </html>
