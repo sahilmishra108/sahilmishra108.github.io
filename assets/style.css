@@ -9,7 +9,8 @@ html.lit{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark;background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;overflow-x:hidden;color:var(--ink);transition:color .5s;font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-@supports (overflow:clip){body{overflow-x:clip}}
+main{overflow-x:hidden}
+@supports (overflow:clip){body,main{overflow-x:clip}}
 h1,h2,h3,h4,p,ul{margin:0;padding:0}
 h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.022em}
 ul{list-style:none}
@@ -344,6 +345,9 @@ footer{max-width:1168px;margin:0 auto;padding:40px 24px 110px;border-top:1px sol
   .cred,.repo{grid-template-columns:minmax(0,1fr)}
   .repo h3,.repo .jlinks,.meta{grid-column:1;grid-row:auto}
   .cred .jlinks{flex-direction:row}
+}
+@media (min-width:641px) and (max-width:960px){
+  .lamp{right:206px}
 }
 @media (max-width:640px){
   body{font-size:16.5px}
