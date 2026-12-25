@@ -373,7 +373,7 @@ dfn{font-style:normal;background:linear-gradient(transparent 52%,var(--hi) 52% 9
 :root{--paper:#0c1016;--sheet:#1a202b;--ink:#f8f9f6;--ink2:#d0d5d2;--faded:#a3aaa7;--red:#e9b35f;--gold:#e9b35f;--coal:#1d1204;--butter:#1a202b;--hi:rgba(233,179,95,.34);--wine:#0c1016;--cream:#f8f9f6;--rule:rgba(255,255,255,.3);--faint:rgba(255,255,255,.13);--pop:#e9b35f;--line:rgba(255,255,255,.13);--bar:rgba(13,15,22,.98);--text:"Google Sans","Tiro Devanagari Hindi",system-ui,sans-serif;--black:UnifrakturMaguntia,Georgia,serif;--ease:cubic-bezier(.22,.8,.3,1);--sun:linear-gradient(90deg,rgba(24,10,26,.34),transparent 56%),radial-gradient(75% 46% at 68% 92%,rgba(255,196,112,.5),transparent),linear-gradient(#1d2140,#33294f 24%,#6b3355 46%,#ad4a4c 64%,#dd7a45 80%,#efa95c);--dark:linear-gradient(#0a0d13,#0d1219 60%,#121823);--wood:linear-gradient(135deg,#6b4a2c,#3b2614 46%,#5a3c22);--brass:linear-gradient(105deg,#b98a34,#f6da94 28%,#d2a34d 58%,#f0cf83)}
 .day{--paper:#f7f6f3;--sheet:#eceae4;--ink:#171b22;--ink2:#3a414b;--faded:#5f6670;--red:#8a4a12;--butter:#eceae4;--hi:rgba(233,179,95,.6);--rule:rgba(23,27,34,.35);--faint:rgba(23,27,34,.15);--pop:#96500f;--line:rgba(23,27,34,.15);--bar:rgba(247,246,243,.98)}
 html{background:var(--paper);overflow-x:clip}
-body{background:none;font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;background:none;font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--gold);color:#0c1016}
 h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.14}
 a{text-decoration-color:var(--faint);transition:text-decoration-color .3s,color .3s}
@@ -410,7 +410,7 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .hero .btn:not(.two):hover::after{transform:translateX(2px)}
 .hero .btn.two{color:#fff!important;background:rgba(18,15,23,.72);border-color:transparent}
 .hero .btn:hover{color:var(--coal)!important;background:#e9b35f;border-color:#e9b35f}
-/* opening: sunset, the network, and me */
+/* opening: sunset, and a brain made of light */
 .hero{margin-top:-62px;overflow:hidden;color:#f8f9f6;background:none}
 .day .hero{background:var(--sun)}
 .hero::after{z-index:2;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(12,11,17,.92) 88%);mix-blend-mode:normal}
@@ -419,10 +419,9 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .hero .say{z-index:3}
 .hero h1{font-weight:700;letter-spacing:-.045em;line-height:1;text-shadow:none}
 .hero p{color:#f0ebe8;text-shadow:none;max-width:31em}
-.hero img{filter:none;-webkit-mask-image:none;mask-image:none;object-fit:contain}
 /* posts: every cover hangs on the wall in a wooden frame */
 .home main{position:relative;display:flow-root;padding-bottom:clamp(30px,4vw,56px)}
-:root:not(.day) .home main::before{content:"";position:absolute;z-index:-1;inset:-1px calc(50% - 50vw) -360px;background:linear-gradient(rgba(12,11,17,.92),rgba(12,13,19,.66) 260px,rgba(12,13,19,.55) calc(100% - 330px),transparent)}
+:root:not(.day) .home main::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw) -360px;background:linear-gradient(rgba(12,11,17,.92),rgba(12,13,19,.66) 260px,rgba(12,13,19,.55) calc(100% - 330px),transparent)}
 .sec,.play h2,.six h2,.next h2,.letters{font-weight:600;letter-spacing:-.035em}
 .pic,.home .card:first-child .pic,.ex .pic,.ex:nth-child(n) .pic,.day .ex:nth-child(n) .pic,.card:nth-child(n) .pic{position:relative;overflow:visible;padding:clamp(9px,1.15vw,16px);border-radius:3px;background:var(--wood);box-shadow:inset 0 0 0 1px rgba(255,226,170,.28),inset 0 0 0 4px rgba(0,0,0,.18),0 24px 40px rgba(0,0,0,.42);transition:transform .7s var(--ease);transform-origin:50% -44px}
 .pic span,.ex .pic span{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.5);mix-blend-mode:normal;background:#27292d}
@@ -538,7 +537,7 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 @media (max-width:599px){
 .hero .in{padding:98px 18px 0}
 .hero h1{font-size:clamp(38px,11.6vw,52px)}
-.hero img{position:relative;z-index:1;width:auto;height:min(168vw,92vh);aspect-ratio:1038/2000;margin:26px 0 calc(min(168vw,92vh)*-.47) auto}
+.hero .in{padding-bottom:min(112vw,480px)}
 .play h2,.six h2,.sec{font-size:34px;line-height:1.06}
 .play,.six{overflow:clip}
 .body figure:not(.photo)>img{width:100%;margin-left:0;border-radius:3px}
@@ -552,7 +551,6 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .hero .in{width:100%;padding-top:62px}
 .hero .say{width:55%;padding:46px 0 60px}
 .hero h1{font-size:clamp(40px,6.1vw,104px)}
-.hero img{position:absolute;z-index:1;top:92px;right:max(2vw,calc(50% - 700px));left:auto;width:auto;height:min(118svh,1010px);aspect-ratio:1038/2000;object-position:50% 0}
 }
 @media (min-width:640px){
 .six li,.six li:last-child{border-left:0;border-top:2px solid var(--rule)}
@@ -569,7 +567,7 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .body{font-size:18.5px}
 }
 @media (min-width:760px) and (max-width:1180px){.hero p{max-width:none}}
-@media (min-width:600px) and (max-width:959px){.hero{min-height:min(100svh,92vw)}.hero .say{width:56%}.hero img{top:auto;right:-1vw;bottom:-11vw;height:88vw}}
+@media (min-width:600px) and (max-width:959px){.hero{min-height:min(100svh,86vw)}.hero .say{width:52%}}
 @media (min-width:960px){
 .sec,.play h2,.six h2{font-size:clamp(44px,4.4vw,62px);line-height:1.04}
 .hero .say{padding:46px 0 70px}
