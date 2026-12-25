@@ -1,11 +1,11 @@
 /* Quiet charcoal: one typeface, one accent, lots of air. */
 :root{
-  --bg:#1c1d20; --raise:#232428; --ink:#f2f4f1; --soft:#c5c8c5; --dim:#989c9b; --line:rgba(242,244,241,.1); --line2:rgba(242,244,241,.2); --accent:#ffc928;
+  --bg:#1c1d20; --raise:#232428; --ink:#f2f4f1; --soft:#cfd2cf; --dim:#b3b7b5; --line:rgba(242,244,241,.13); --line2:rgba(242,244,241,.24); --accent:#ffc928;
   --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --ease:cubic-bezier(.22,.8,.3,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark;background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;overflow-x:hidden;color:var(--ink);background:var(--bg);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 @supports (overflow:clip){body{overflow-x:clip}}
 h1,h2,h3,h4,p,ul{margin:0;padding:0}
 h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.022em}
@@ -51,11 +51,21 @@ button{cursor:pointer}
 .nav.open .menu span:nth-child(2){opacity:0}
 .nav.open .menu span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
+/* the wall and its light (wall.js) */
+main,footer{text-shadow:0 1px 2px rgba(12,12,14,.75),0 0 12px rgba(12,12,14,.6)}
+.btn.primary,.play{text-shadow:none}
+#wall{position:fixed;inset:0;z-index:-1;display:block;width:100%;height:100vh;height:100lvh}
+.lamp{--on:0;position:fixed;z-index:1;top:0;right:max(26px,calc((100vw - 1120px)/4 - 33px));width:66px;height:262px;pointer-events:none;transform-origin:50% 0;will-change:transform}
+.lamp::before{content:"";position:absolute;left:50%;top:0;bottom:100px;width:2.5px;margin-left:-1.25px;background:linear-gradient(90deg,#050506,#3a3b40,#050506)}
+.lamp::after{content:"";position:absolute;left:50%;bottom:38px;width:340px;height:340px;margin:0 0 -170px -170px;border-radius:50%;opacity:var(--on);background:radial-gradient(circle,rgba(255,196,110,.42),rgba(255,160,70,.14) 34%,transparent 68%)}
+.lamp svg{position:absolute;z-index:1;left:0;bottom:0;display:block;width:66px;height:108px;overflow:visible}
+.lamp .hot{opacity:var(--on)}
+.lamp .cold{opacity:calc(1 - var(--on))}
+
 /* opening */
 .hero{position:relative;display:flex;min-height:100vh;min-height:100svh;overflow:hidden}
-#field{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;display:flex;flex-direction:column;width:100%;max-width:1168px;margin:0 auto;padding:clamp(120px,21vh,210px) 24px 44px}
-.kicker{color:var(--dim)}
+.kicker{color:var(--soft)}
 .hero h1{margin:10px 0 0 -.04em;font-size:clamp(54px,10.4vw,136px);font-weight:500;line-height:1;letter-spacing:-.045em}
 .hero h1 .w{display:inline-block;white-space:nowrap}
 .hero h1 .w span{display:inline-block}
@@ -130,7 +140,7 @@ button{cursor:pointer}
 
 /* rows: experience and certificates */
 .job,.cred{display:grid;grid-template-columns:240px minmax(0,1fr);gap:10px 40px;padding:34px 0;border-top:1px solid var(--line)}
-.face{width:180px;aspect-ratio:1;margin-top:16px;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.face{width:176px;aspect-ratio:1;margin-top:16px;overflow:hidden;border-radius:50%;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line2),0 16px 34px rgba(0,0,0,.45)}
 .face.glow::after{inset:0}
 .face img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .job:hover .face img{transform:scale(1.05)}
@@ -223,7 +233,14 @@ footer{max-width:1168px;margin:0 auto;padding:40px 24px 110px;border-top:1px sol
 .ai-panel form input{flex:1;min-width:0;padding:14px 20px;background:none;border:0;outline:none;font-size:16px}
 .ai-panel form button{padding:0 20px;background:none;border:0;color:var(--accent)}
 
+@media (min-width:961px) and (max-width:1439px){
+  .sec{padding-right:max(136px,calc(50vw - 560px))}
+}
 @media (max-width:960px){
+  .lamp{z-index:81;right:82px;width:26px;height:58px}
+  .lamp::before{bottom:36px;width:2px}
+  .lamp svg{width:26px;height:42.5px}
+  .lamp::after{bottom:15px;width:150px;height:150px;margin:0 0 -75px -75px}
   .nav{padding:10px 24px}
   .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
   .nav.open{background:var(--bg)}
