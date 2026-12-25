@@ -9,10 +9,10 @@
   gl.attachShader(p, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
   gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `
     precision highp float;
-    uniform vec2 r, m; uniform float t;
+    uniform vec2 r, m; uniform float t; uniform sampler2D z;
     float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
-      return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+    float n(vec2 p){ vec2 i = floor(p), f = p - i; f = f*f*(3.-2.*f);            // corner values come from a small table, so every graphics chip agrees
+      vec4 k = texture2D(z, (i + .5) / 64.); return mix(mix(k.r, k.g, f.x), mix(k.b, k.a, f.x), f.y); }
     float fbm(vec2 p){ float v = 0., a = .5; for(int i=0;i<4;i++){ v += a*n(p); p = mat2(.8,.6,-.6,.8)*p*2.02; a *= .5; } return v; }
     void main(){
       vec2 uv = gl_FragCoord.xy / r, p = uv * vec2(max(r.x / r.y, .8), 1.) * 1.35;
@@ -26,7 +26,7 @@
       c = mix(c, vec3(.96,.31,.13), smoothstep(.50, .78, w.x * .55 + f * .6 + b*.12 + (1.-wide)*.07));
       c = mix(c, vec3(1.,.70,.18), smoothstep(.60, .88, w.x * .62 + f * .62 + b*.10));
       c *= .62 + .75 * smoothstep(.2, .75, f);                                   // folds
-      float side = mix(smoothstep(-.1, 1.1, uv.y) * .85 + .2, smoothstep(.34, .95, uv.x), wide);
+      float side = mix(smoothstep(.3, 1.05, uv.y) * .85 + .1, smoothstep(.34, .95, uv.x), wide);
       c = mix(vec3(.018,.075,.09) + c * .26, c, side);                             // calm where the words are
       c = mix(vec3(.027,.098,.114), c, smoothstep(0., .36, uv.y));                 // melts into the page
       c += (h(gl_FragCoord.xy + fract(t)) - .5) * .045;                            // film grain
@@ -38,6 +38,16 @@
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(p, "a"), 2, gl.FLOAT, false, 0, 0);
+  {   // 64 × 64 random values; each cell also holds its right, upper and diagonal neighbours
+    const N = 64, v = new Uint8Array(N * N), out = new Uint8Array(N * N * 4);
+    let s = 20817;
+    for (let k = 0; k < v.length; k++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; v[k] = s >>> 24; }
+    const g = (x, y) => v[(y % N) * N + x % N];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) out.set([g(x, y), g(x + 1, y), g(x, y + 1), g(x + 1, y + 1)], (y * N + x) * 4);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, out);
+    for (const [k, w] of [["TEXTURE_MIN_FILTER", "NEAREST"], ["TEXTURE_MAG_FILTER", "NEAREST"], ["TEXTURE_WRAP_S", "REPEAT"], ["TEXTURE_WRAP_T", "REPEAT"]]) gl.texParameteri(gl.TEXTURE_2D, gl[k], gl[w]);
+  }
   const U = k => gl.getUniformLocation(p, k), ur = U("r"), um = U("m"), ut = U("t");
   const at = { x: .5, y: .5, tx: .5, ty: .5 };
   let frame = 0, last = 0, clock = 14, visible = true;
