@@ -63,12 +63,10 @@ button{cursor:pointer}
 .rings{position:absolute;z-index:3;left:.7em;right:.7em;top:-.3em;display:flex;justify-content:space-between}
 .rings i{width:.2em;height:.52em;border:.05em solid #e8ecea;border-radius:.12em;background:transparent}
 
-/* one evening, top to bottom: above the clouds at sunset, dusk behind the doors, night by the story (light.js sets --t, 0 to 1) */
+/* one evening, top to bottom: a clear sunset, dusk behind the doors, night by the story (light.js sets --t, 0 to 1) */
 .evening{--t:0;position:fixed;z-index:-2;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;background:var(--bg)}
 .evening i{position:absolute;inset:0}
-.set{position:absolute;inset:-1px 0 -7%;transform:translateY(calc(var(--t)*5%));background:linear-gradient(#1e2042,#7b3352 46%,#d98347 60%,#8a4035)}
-.set img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.set::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,10,26,.5),transparent 52%),linear-gradient(transparent 60%,rgba(24,10,26,.55))}
+.set{background:linear-gradient(90deg,rgba(24,10,26,.34),transparent 56%),radial-gradient(75% 46% at 68% 92%,rgba(255,196,112,.5),transparent),linear-gradient(#1d2140,#33294f 24%,#6b3355 46%,#ad4a4c 64%,#dd7a45 80%,#efa95c)}
 .late .set,.late .dusk{display:none}   /* fully dark: nothing below the night needs drawing */
 .dusk{opacity:clamp(0,calc((var(--t) - .12)*1.75),1);background:linear-gradient(#10141f,#1e2036 34%,#3b2c49 62%,#6d3b4b 82%,#8d4a45)}
 .night{opacity:clamp(0,calc((var(--t) - .58)*2.4),1);background:linear-gradient(#090c12,#0d1219 60%,#121823)}
