@@ -167,3 +167,12 @@ ME.stats = [
 ];
 ME.moods = [[0, "probably asleep (or debugging)"], [6, "first chai of the day"], [10, "shipping hours"], [13, "lunch o'clock"], [15, "back to the keyboard"], [19, "tinkering with LLMs"], [23, "just one last run"]];
 ME.github = { user: "sahilmishra108", hide: ["sahilmishra108", "sahilmishra108.github.io"] };
+
+/* what each door says when you stop in front of it, its colour, and the little scene in its room */
+ME.doors = {
+  "e-Vilochan": { color: "#7a2531", art: "icu", points: ["Reads bedside monitors with OCR", "Turns vitals into clinical notes", "Sends alerts in under 3 seconds", "Top 20 in the Meta AI Challenge"] },
+  "Vyora": { color: "#1d6064", art: "career", points: ["ATS-friendly resumes, ready as PDF", "Cover letters matched to the job", "Mock interviews with feedback", "English, Hindi and Spanish"] },
+  "FitMate": { color: "#b0742a", art: "gym", points: ["Eight questions, by voice or text", "A full week of workouts", "A diet plan with calories and macros", "Speaks English and Hindi"] },
+  "DocuPilot": { color: "#2b4579", art: "papers", points: ["Finds papers on arXiv", "Reads their full text", "Writes a cited LaTeX review", "Answers with page numbers"] },
+  "NeuroScan": { color: "#3f6148", art: "brain", points: ["92% cross-validated accuracy", "Shows where it looked", "Printable report", "Runs free on a 512 MB server"] }
+};

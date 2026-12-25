@@ -31,14 +31,17 @@ if (AI_API) fetch(AI_API + "/intro", { method: "POST", headers: { "Content-Type"
   .then(j => { ME.intro.chill = decorateIntro(j.chill); ME.intro.casual = decorateIntro(j.casual); if (tone !== "ats") setTone(tone); })
   .catch(() => { /* keep the hand-written intro */ });
 
-{ // "I build AI that …", one ending at a time, fading from one to the next
-  const el = $("#typed");
+{ // "I build AI that …" on a desk pad: the top sheet flips over to show the next one
+  const pad = $("#pad");
+  pad.innerHTML = `<span class="rings" aria-hidden="true">${"<i></i>".repeat(12)}</span><span class="size" aria-hidden="true">${ME.roles.map(r => `<span>${esc(r)}</span>`).join("")}</span><span class="sheet under" aria-hidden="true"></span><span class="sheet" id="typed">${esc(ME.roles[0])}</span>`;
+  const top = $("#typed"), under = $(".sheet.under");
   let i = 0;
-  el.textContent = ME.roles[0];
   if (!calm) setInterval(() => {
-    el.classList.add("out");
-    setTimeout(() => { el.textContent = ME.roles[i = (i + 1) % ME.roles.length]; el.classList.remove("out"); }, 700);
-  }, 4200);
+    if (document.hidden) return;
+    const next = ME.roles[i = (i + 1) % ME.roles.length];
+    under.textContent = next; pad.classList.add("flip");
+    setTimeout(() => { top.textContent = next; pad.classList.remove("flip"); }, 720);
+  }, 3600);
 }
 
 const rel = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
@@ -54,8 +57,10 @@ function paintNow() {   // what is happening right now
   const d = new Date(), zone = { timeZone: "Asia/Kolkata" };
   const hour = +new Intl.DateTimeFormat("en-GB", { ...zone, hour: "2-digit", hourCycle: "h23" }).format(d);
   const time = new Intl.DateTimeFormat("en-US", { ...zone, hour: "numeric", minute: "2-digit" }).format(d);
+  $("#clock").textContent = `Delhi ${time}`;
   const mood = [...ME.moods].reverse().find(([from]) => hour >= from);
   $("#nowLine").innerHTML = `<p><small>Right now in Delhi</small>${esc(time)}, ${esc(mood[1])}</p>` +
+    `<p><small>Best way to see this page</small>Scroll slowly, the sun sets</p>` +
     (latest ? `<p><small>Latest push</small>${out(latest.url, latest.name)}, pushed ${ago(latest.pushed)}</p>` : "");
 }
 paintNow(); setInterval(paintNow, 30000);
@@ -74,49 +79,33 @@ $("#aboutBody").innerHTML =
   `</div>
   <p class="course" data-in><b>Coursework</b> ${ME.books.map(b => esc(b[0])).join(", ")}. <i>${esc(ME.libraryNote)}</i></p>`;
 
-/* ---------------- animated playground plates ---------------- */
-$("#tiles").innerHTML = ME.photos.map(p => `
-  <button type="button" class="play glow" data-in data-go="${esc(p.go)}">
-    <span class="art">${(PHOTO_ART[p.art] || p.emoji).replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ')}</span>
-    <span class="cap">${esc(p.cap)}</span>
-    <span class="go">${p.go[0] === "#" ? "see the work" : "see " + esc(p.go)}</span>
-  </button>`).join("");
-$("#tiles").onclick = e => {
-  const b = e.target.closest("[data-go]"); if (!b) return;
-  const go = b.dataset.go;
-  scrollToEl(go[0] === "#" ? $(go) : $(`[data-project="${go}"]`));
-};
-
-/* ---------------- projects ---------------- */
-$("#projectList").innerHTML = ME.projects.map(p => `
-  <article class="pcard" data-in data-project="${esc(p.name)}">
-    <div class="ptext">
-      <p class="pmeta">${esc(p.years)}</p>
-      <h3>${esc(p.name)}</h3><h4>${esc(p.tagline)}</h4>
-      ${p.story.map(s => `<p>${esc(s)}</p>`).join("")}
-      <p class="tags">${p.tags.map(esc).join(", ")}</p>
-      <div class="pbtns">${p.link ? out(p.link, "Live demo ↗", "btn primary") : ""}${p.code ? out(p.code, "Code ↗", "btn") : ""}<span class="plive"></span></div>
-    </div>
-    <figure class="shot">
-      <div class="print glow">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || p.name)}">` : ""}</div>
-      <figcaption>${esc(p.shotCap)}</figcaption>
-    </figure>
-  </article>`).join("");
-const cards = $$(".pcard");
-
-/* ---------------- experience timeline ---------------- */
+/* ---------------- experience: a line of jobs, with the year beside it ---------------- */
 $("#timeline").innerHTML = ME.jobs.map(j => `
-  <article class="job" data-in>
-    <div class="jside">
-      <p class="when">${esc(j.dates)}</p>
-      ${j.avatar ? `<div class="face glow"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt || "")}" width="260" height="260"></div>` : ""}
-    </div>
+  <li class="job" data-year="${/\d{4}/.exec(j.dates)[0]}" data-span="${esc(j.dates.split(" · ")[0])}">
+    ${j.avatar ? `<div class="face"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt || "")}" width="260" height="260"></div>` : ""}
     <div class="jbody">
+      <p class="when">${esc(j.dates.replace(" · ", ", "))}</p>
       <h3>${esc(j.role)}</h3><p class="where">${esc(j.company)}</p>
       <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="jlinks">${(j.links || []).map(l => out(l.url, l.label, "more")).join("")}${j.cert ? out(j.cert, j.certLabel || "certificate ↗", "more") : ""}</div>
     </div>
-  </article>`).join("");
+  </li>`).join("");
+{
+  const jobs = $$(".job"), year = $("#year");
+  year.innerHTML = [0, 1, 2, 3].map(() => `<span class="digit"><i>${[..."0123456789"].map(n => `<b>${n}</b>`).join("")}</i></span>`).join("");
+  let at = -1;
+  window.markYear = () => {   // the job nearest the middle of the screen is the one we talk about
+    let best = 0, gap = 1e9;
+    jobs.forEach((j, k) => { const r = j.getBoundingClientRect(), g = Math.max(r.top - innerHeight * .5, innerHeight * .5 - r.bottom, 0); if (g < gap) { gap = g; best = k; } });
+    if (best === at) return;
+    at = best;
+    jobs.forEach((j, k) => j.classList.toggle("on", k === at));
+    [...jobs[at].dataset.year].forEach((n, k) => year.children[k].firstChild.style.transform = `translateY(${-n * 10}%)`);
+    $("#span").textContent = jobs[at].dataset.span;
+    $("#count span").textContent = `${at + 1} of ${jobs.length}`;
+    $("#count i").style.setProperty("--p", (at + 1) / jobs.length);
+  };
+}
 
 /* ---------------- certificates ---------------- */
 $("#credsGrid").innerHTML = ME.postsA.map(p => `
@@ -180,7 +169,7 @@ $("#credsGrid").innerHTML = ME.postsA.map(p => `
     repos = data.list; latest = repos[0];
     { const n = $("#repoStat [data-count]"); n.dataset.count = data.total; if (n.textContent === "15") n.textContent = data.total; }
     filters(); paint(); paintNow();
-    for (const c of cards) {   // live commit line on each project
+    for (const c of $$(".room")) {   // live commit line on each project
       const p = ME.projects.find(x => x.name === c.dataset.project);
       const r = repos.find(x => (p.code || "").toLowerCase().endsWith("/" + x.name.toLowerCase()));
       if (r) c.querySelector(".plive").textContent = `last push ${ago(r.pushed)}`;
@@ -235,6 +224,7 @@ function onScroll() {
   const h = document.documentElement;
   $("#progress").style.transform = `scaleX(${scrollY / Math.max(1, h.scrollHeight - innerHeight)})`;
   $(".nav").classList.toggle("solid", scrollY > 30);
+  markYear();
   $("#aiFab").classList.toggle("away", scrollY < 320 && !$("#aiPanel").classList.contains("open"));
 
   let current = "";
