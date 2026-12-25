@@ -1,12 +1,10 @@
-/* Light in the room: the sun in the opening goes down as you scroll, the bulb over the story comes on
-   when you get there, and at the very end Sahil signs the page. */
+/* Light in the room: the bulb over the story comes on when you get there,
+   and at the very end Sahil signs the page. */
 {
-  const hero = $("#top"), work = $("#work"), line = $("#timeline");
+  const work = $("#work"), line = $("#timeline");
   let queued = false;
   function draw() {
     queued = false;
-    const H = hero.offsetHeight, s = Math.min(1, Math.max(0, scrollY / (H * .62)));
-    if (scrollY < H) { hero.style.setProperty("--set", s.toFixed(3)); hero.style.setProperty("--sink", (s * H * .72).toFixed(1) + "px"); }
     const r = line.getBoundingClientRect();   // the bright dot runs down the line with you
     line.style.setProperty("--at", Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height)).toFixed(4));
   }
