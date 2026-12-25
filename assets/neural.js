@@ -8,7 +8,7 @@
   const RAYS = 24, STEP = Math.PI * 2 / RAYS, REACH = 200, mouse = { x: -999, y: -999 };
   let w = 0, h = 0, cx = 0, cy = 0, radii = [], quiet = [], pulses = [], turn = 0, frame = 0, last = 0, spawn = 0, visible = true;
 
-  const ink = a => `rgba(68,38,12,${a})`;
+  const ink = a => `rgba(212,175,55,${Math.min(1, a * 1.7)})`;
   // star i on orbit k; every other orbit is turned half a step, which makes the diamond lattice
   const at = (k, i) => {
     const a = turn + (i + (k % 2) * .5) * STEP;
@@ -93,9 +93,9 @@
       if (s.t >= 1) { pulses.splice(p, 1); fire(s.j, s.n); continue; }
       const a = at(s.k, s.i), b = at(s.j, s.n), tail = Math.max(0, s.t - .12);
       const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
-      ctx.strokeStyle = "rgba(124,34,23,.3)";
+      ctx.strokeStyle = "rgba(245,230,200,.35)";
       line(a.x + (b.x - a.x) * tail, a.y + (b.y - a.y) * tail, x, y);
-      ctx.fillStyle = "rgba(124,34,23,.6)";
+      ctx.fillStyle = "rgba(245,230,200,.8)";
       ctx.beginPath(); ctx.arc(x, y, 1.9, 0, Math.PI * 2); ctx.fill();
     }
 
