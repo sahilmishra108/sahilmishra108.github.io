@@ -14,7 +14,8 @@
      When you come back you are taken out again and the door returns to its place. */
   const EASE = "cubic-bezier(.3,.05,.15,1)", wait = ms => new Promise(r => setTimeout(r, ms));
   let stage = null, busy = false;
-  const shut = () => { if (stage) stage.remove(); stage = null; busy = false; $$(".bay .door").forEach(d => { d.style.visibility = ""; }); };
+  const inside = on => document.documentElement.classList.toggle("inside", on);
+  const shut = () => { inside(false); if (stage) stage.remove(); stage = null; busy = false; $$(".bay .door").forEach(d => { d.style.visibility = ""; }); };
 
   const enter = async (door, url) => {
     busy = true;
@@ -36,7 +37,8 @@
     go(dim, { opacity: [0, 1] }, 600);
     go(cam, { transform: [small, "none"] }, 720);
     await wait(380); mine.classList.add("open");
-    await wait(820);
+    await wait(260); inside(true);   // the page is fully covered now: do not keep drawing it
+    await wait(560);
     go(cam, { transform: ["none", "scale(3.4)"] }, 620, "cubic-bezier(.6,0,.75,.4)");
     go(flash, { opacity: [0, 0, 1] }, 600, "linear");
     await wait(560);
@@ -52,6 +54,7 @@
     go(cam, { transform: ["scale(3.4)", "none"] }, 700);
     await wait(420); mine.classList.remove("open");
     await wait(480);
+    inside(false);
     go(dim, { opacity: [1, 0] }, 640);
     await go(cam, { transform: ["none", small] }, 680);
     if (stage === mine) shut();

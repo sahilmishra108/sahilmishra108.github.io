@@ -94,9 +94,13 @@ button{cursor:pointer}
 /* the door you clicked, brought to the front (doors.js) */
 .stage{position:fixed;z-index:90;inset:0;overflow:hidden}
 .stage .dim,.stage .flash{position:absolute;inset:0;opacity:0}
-.stage .dim{background:radial-gradient(60% 60% at 50% 50%,rgba(34,22,24,.93),rgba(8,9,13,.97))}
+.stage .dim{background:radial-gradient(60% 60% at 50% 50%,#231a1d,#090a0e)}
 .stage .flash{background:radial-gradient(70% 70% at 50% 48%,#ffe2a6,#d8964c 60%,#8c5426)}
-.stage .cam{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 47%}
+.stage .cam{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 47%;will-change:transform}
+.stage .leaf{will-change:transform}
+.stage .spill{filter:none}
+.stage .flutes{background-size:calc(var(--w)*.032) 4px}
+.inside .evening,.inside main{visibility:hidden}
 .stage .door{pointer-events:none;isolation:isolate}
 /* the terrace with the doors */
 .hall-sec{position:relative;scroll-margin-top:-12px;padding:clamp(84px,12vh,130px) var(--side) 0;overflow:hidden}
@@ -130,7 +134,7 @@ button{cursor:pointer}
 .cap span{display:block;min-height:2.8em;text-wrap:balance}
 .cap .more{margin-top:8px}
 .arch{display:block;width:calc(var(--w) + 22px);height:var(--h);padding:11px 11px 0;border-radius:calc(var(--w)/2 + 11px) calc(var(--w)/2 + 11px) 0 0;background:linear-gradient(95deg,#59625f,#414948 30%,#333a39);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 34px rgba(0,0,0,.32)}
-.flutes{position:absolute;inset:5.5% 10% 3.5%;border-radius:calc(var(--w)*.4) calc(var(--w)*.4) 3px 3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 1px,rgba(0,0,0,.05) 1px 3px,rgba(255,255,255,.1) 3px 4px,transparent 4px 6px);box-shadow:inset 2px 3px 5px rgba(0,0,0,.42),inset -1px -1px 0 rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.1)}
+.flutes{position:absolute;inset:5.5% 10% 3.5%;border-radius:calc(var(--w)*.4) calc(var(--w)*.4) 3px 3px;background:url(../images/flute.png) 0 0/6px 4px;box-shadow:inset 2px 3px 5px rgba(0,0,0,.42),inset -1px -1px 0 rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.1)}
 .plate{position:absolute;left:14%;right:14%;top:28%;display:grid;place-items:center;height:calc(var(--w)*.2);font:700 clamp(8.5px,calc(var(--w)*.074),13.5px)/1.1 var(--sans);letter-spacing:.045em;white-space:nowrap;text-transform:uppercase;color:#4a3208;text-shadow:0 1px 0 rgba(255,246,214,.65);background:linear-gradient(100deg,#b98a34,#f6da94 30%,#cf9f49 60%,#f0cf83);border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,246,214,.6)}
 .lever{position:absolute;right:6%;top:54%;width:calc(var(--w)*.25);height:calc(var(--w)*.075);border-radius:99px;background:linear-gradient(#fbe3a5,#d3a24a 55%,#8b6120);box-shadow:0 5px 6px rgba(0,0,0,.42)}
 .lever::before{content:"";position:absolute;right:-6%;top:50%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#ffeab6,#cf9f49 55%,#83591c);transform:translateY(-50%)}
