@@ -58,7 +58,8 @@ $("#passes").innerHTML = ME.extras.map(x => `
     <p class="event">${esc(x.at)}</p>
     <div><h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p><p>${esc(x.text)}</p>${x.date ? `<p class="mono">${esc(x.date)}</p>` : ""}</div>
   </article></li>`).join("");
-$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(kind)}</b><small>${esc(text)}</small></a>`).join("");
+$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><span class="tag"><b>${esc(kind)}</b><small>${esc(text)}</small></span></a>`).join("");
+constellation($("#links"), [[2, 34], [14, 62, "down"], [25, 47], [37, 36, "up"], [50, 52], [62, 64, "down"], [75, 48], [87, 36, "up"], [98, 58]], [[30, 1], [9, 12, "right"], [21, 38, "right"], [8, 63, "right"], [20, 88, "right"], [4, 99]]);
 
 /* the record player: pick a song and the arm comes down; pick it again to stop */
 {

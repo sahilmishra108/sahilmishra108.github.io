@@ -64,7 +64,7 @@ button{cursor:pointer}
 .rings i{width:.2em;height:.52em;border:.05em solid #e8ecea;border-radius:.12em;background:transparent}
 
 /* the big words are set in Bodoni; everything you read stays in Google Sans */
-.hero h1,.center-title,.title,.when-box h2,.year,.record h2,.huge,.poem b{font-family:var(--show)}
+.hero h1,.center-title,.title,.when-box h2,.year,.record h2,.huge{font-family:var(--show)}
 .hero h1 small{font-family:var(--sans)}
 @media (min-width:961px) and (max-aspect-ratio:3/2){.hero{--fs:min(10.4vw,27vh)!important}}
 
@@ -262,19 +262,46 @@ input::placeholder{color:var(--dim);opacity:1}
 .end{position:relative;overflow:hidden;margin-top:clamp(80px,10vw,130px);padding:clamp(40px,6vw,80px) var(--side) clamp(70px,8vw,110px);text-align:center}
 .end::before{content:"";position:absolute;z-index:-1;left:50%;top:-10%;width:min(1100px,120vw);height:115%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(238,145,72,.24),transparent)}
 .huge{font-size:clamp(42px,8.4vw,122px);font-weight:600;line-height:1;letter-spacing:-.03em}
-.huge span{display:block;color:#f1a45f}
-.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,70px)}
-.links a{position:relative;padding:26px 14px 24px;border-radius:5px;text-decoration:none;color:#432d07;background:linear-gradient(105deg,#b98a34,#f6da94 28%,#d2a34d 58%,#f0cf83);box-shadow:inset 0 0 0 1px rgba(255,246,214,.6),inset 0 0 0 5px rgba(122,82,20,.16),0 16px 30px rgba(0,0,0,.42);transition:transform .5s var(--ease),filter .4s}
-.links a::before{content:"";position:absolute;inset:9px;background:radial-gradient(circle,#7d5a1c 0 1.2px,#fff0bf 1.6px 3px,#8a6421 3.4px 4px,transparent 4.4px) 0 50%/9px 9px no-repeat,radial-gradient(circle,#7d5a1c 0 1.2px,#fff0bf 1.6px 3px,#8a6421 3.4px 4px,transparent 4.4px) 100% 50%/9px 9px no-repeat}
-.links a:hover{transform:translateY(-5px);filter:brightness(1.1)}
-.links b{display:block;font-size:21px;font-weight:700;letter-spacing:-.015em;text-shadow:0 1px 0 rgba(255,246,214,.6)}
-.links small{display:block;margin-top:3px;padding:0 8px;font-size:14.5px;font-weight:500;overflow-wrap:anywhere;color:#5a3e10}
+.huge span{display:block;margin-top:.02em;font:400 1.12em/1.15 "Great Vibes","Snell Roundhand","Segoe Script",cursive;letter-spacing:0;color:#ffcf8d}
+.constellation{position:relative;display:block}
+.sky-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sky-lines .base{stroke:rgba(255,232,196,.34);stroke-width:1.2;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 2.6s cubic-bezier(.5,.1,.2,1)}
+.lit-up .sky-lines .base{stroke-dashoffset:0}
+.sky-lines .seg{stroke:#ffe2ab;stroke-width:2;opacity:0;transition:opacity .35s;filter:drop-shadow(0 0 6px rgba(255,190,100,.9))}
+.sky-lines .seg.lit{opacity:1}
+.sky-lines .beam{stroke:#fff3d6;stroke-width:2.2;stroke-dasharray:70 calc(var(--l) + 70);stroke-dashoffset:70;opacity:0;filter:drop-shadow(0 0 5px rgba(255,190,100,.95))}
+.awake .sky-lines .beam{animation:beam 6.5s 2.4s linear infinite}
+@keyframes beam{0%{opacity:0;stroke-dashoffset:70}6%{opacity:1}80%{opacity:1}88%,100%{opacity:0;stroke-dashoffset:calc(var(--l)*-1)}}
+.sky-lines .reach{stroke:rgba(255,226,171,.55);stroke-width:1;stroke-dasharray:2 6;opacity:0;transition:opacity .4s}
+.sky-lines .dot{fill:#fff3e2;stroke:none;opacity:.75}
+.awake .sky-lines .dot{animation:blink-star 3.6s calc(var(--i)*-.7s) ease-in-out infinite}
+@keyframes blink-star{50%{opacity:.25}}
+.constellation a{position:absolute;width:0;height:0;color:#f8f9f6;text-decoration:none;opacity:0;transition:opacity .7s calc(.35s + var(--i)*.38s)}
+.lit-up.constellation a{opacity:1}
+.star{position:absolute;left:-34px;top:-34px;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(255,176,92,.13) 45%,transparent);transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.star svg{width:36px;height:36px;fill:#fff6e4;overflow:visible;transition:transform .7s cubic-bezier(.22,.8,.3,1),fill .3s}
+.awake .star{animation:glow-star 4.2s calc(var(--i)*-1.1s) ease-in-out infinite}
+@keyframes glow-star{50%{background-size:82% 82%;background-position:50%;filter:brightness(.82)}}
+.constellation a:hover .star,.constellation a:focus-visible .star{transform:scale(1.45);animation-play-state:paused}
+.constellation a:hover .star svg,.constellation a:focus-visible .star svg{transform:rotate(90deg);fill:#ffd993}
+.constellation a:focus-visible{outline:0}
+.constellation .tag{position:absolute;left:0;top:32px;width:max-content;transform:translateX(-50%);padding:6px 12px;text-align:center;transition:color .3s}
+.constellation a[data-side=up] .tag{top:auto;bottom:32px}
+.constellation a[data-side=right] .tag{left:32px;top:0;transform:translateY(-50%);text-align:left;padding:10px 12px 10px 4px}
+.constellation a:hover .tag,.constellation a:focus-visible .tag{color:#ffd993}
+.constellation a:focus-visible .tag{outline:2px solid #e9b35f;outline-offset:2px;border-radius:8px}
+.end .links{height:clamp(300px,27vw,380px);max-width:1160px;margin:clamp(20px,3vw,40px) auto 0}
+.links b{display:block;font:600 clamp(27px,2.7vw,38px)/1.1 var(--show);letter-spacing:-.015em}
+.links small{display:block;margin-top:5px;font-size:15.5px;color:var(--soft)}
+/* a shooting star now and then */
+.end::after{content:"";position:absolute;left:72%;top:6%;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,240,214,.95),transparent);transform:rotate(-28deg);opacity:0;animation:shoot 9s 3s linear infinite;pointer-events:none}
+@keyframes shoot{0%{opacity:0;translate:0 0}1.5%{opacity:1}7%{opacity:0;translate:-46vw 24vw}100%{opacity:0;translate:-46vw 24vw}}
 .sign::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--panel),transparent 14%),linear-gradient(transparent 46%,rgba(12,16,22,.74) 78%,rgba(12,16,22,.95))}
 .sign .btn{position:absolute;z-index:2;right:var(--side);top:clamp(60px,9vw,110px);color:#141617;background:#fff;border-color:#fff}
 .poem{position:absolute;z-index:1;left:20px;right:20px;bottom:clamp(22px,2.6vw,38px);margin:0;text-align:center;color:#eceeee;font-size:clamp(17px,1.6vw,22px);line-height:1.45;letter-spacing:-.012em}
 .poem p{margin:0}
 .poem p span{display:inline-block}
-.poem b{display:block;margin-top:8px;font-size:clamp(42px,7.8vw,112px);line-height:1.05;font-weight:600;letter-spacing:-.025em;color:#fff}
+.poem b{display:block;margin-top:2px;font-family:"Great Vibes","Snell Roundhand","Segoe Script",cursive;font-size:clamp(56px,10.4vw,150px);line-height:1.18;font-weight:400;letter-spacing:0;color:#fff}
 .poem cite{display:block;margin-top:12px;font-size:16px;letter-spacing:0;font-style:normal;color:#d5dada}
 .sign{position:relative;overflow:hidden;background:var(--panel)}
 .sign video{display:block;width:100%;height:auto;max-height:100vh;max-height:100svh;object-fit:cover;object-position:50% 40%;background:#1a2021}
@@ -309,7 +336,6 @@ input::placeholder{color:var(--dim);opacity:1}
   .fig{--f:min((100vh - 104px - 15.6vw)*1.19,112vw);right:0}
   .pad{font-size:clamp(20px,4vw,38px)} .iam{font-size:clamp(28px,5vw,46px)}
   .role{top:calc(116px + 15.6vw)}
-  .links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .passes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:0} .hook:nth-child(n+3){margin-top:-8px} .hook:nth-child(n+3)::before{top:0;height:102px} .event{padding-inline:16px} .pass>div{padding:18px 16px 20px}
   .songs{grid-template-columns:minmax(0,1fr)}
 }
@@ -320,8 +346,7 @@ input::placeholder{color:var(--dim);opacity:1}
   .hero{display:flex;flex-direction:column} .role{order:1} .hero-in{order:2;position:relative;left:auto;bottom:auto;margin-top:26px}
   .iam{font-size:clamp(27px,8vw,40px)} .pad{margin-top:20px;font-size:clamp(20px,6.4vw,36px)} .cta{margin-top:24px}
   .fig{--f:min(180vw,94vh);right:0;bottom:calc(var(--f)*-.45)}
-  .links a:first-child,.links a:last-child{grid-column:1/-1}
-  .links{gap:12px} .links a{padding:20px 12px 18px} .links b{font-size:18px} .links small{padding:0 4px;font-size:13px}
+  .end .links{height:400px;margin-top:34px} .links b{font-size:27px} .links small{margin-top:3px;font-size:14.5px}
   .sign::after{background:linear-gradient(var(--panel),transparent 40px),linear-gradient(transparent 70%,var(--panel) 99%) 0 0/100% 64.3vw no-repeat}
   .poem{position:relative;left:auto;right:auto;bottom:auto;margin:-34px 20px 0;padding-bottom:44px}
   :root{--side:20px}
