@@ -578,6 +578,8 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .head{padding:84px 0 64px}
 }
 @media (min-width:1181px){.toc{border-radius:0}}
+@media (max-width:345px){.wordmark,.home .wordmark{font-size:18px!important}.seal,.home .seal{--s:28px}}
+@media (min-width:760px) and (max-width:830px){.wordmark,.home .wordmark{font-size:25px!important}}
 @media print{:root{--paper:#fff;--sheet:#fff;--ink:#000;--ink2:#222;--faded:#444;--red:#000;--butter:#fff}
 .head,.head a,.by{color:#000!important}
 .head::before,.evening,.net{display:none}
