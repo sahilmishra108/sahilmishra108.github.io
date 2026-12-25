@@ -2,10 +2,10 @@
 (function(){
 var d=document,$=function(s){return d.querySelector(s)},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var top=$('.top'),sky=$('.evening'),play=$('.play'),was='',busy=false;
-function draw(){busy=false;if(top)top.classList.toggle('solid',scrollY>24);if(!sky)return;
+function draw(){busy=false;if(!sky)return;
 var end=play?play.offsetTop+innerHeight*.05:innerHeight*1.6,t=Math.min(1,Math.max(0,scrollY/end)).toFixed(3);if(t!==was){sky.style.setProperty('--t',was=t);sky.classList.toggle('late',t>=1)}}
-function wake(){if(!busy){busy=true;requestAnimationFrame(draw)}}
-addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);draw();
+function wake(){if(top)top.classList.toggle('solid',scrollY>24);if(!busy){busy=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);wake();draw();
 if(play&&window.IntersectionObserver)new IntersectionObserver(function(l){play.classList.toggle('glowing',l[0].isIntersecting)},{rootMargin:'0px 0px -38% 0px'}).observe(play);
 var hero=$('.hero'),cv=$('.net');if(!hero||!cv||!cv.getContext||!window.IntersectionObserver||!window.ResizeObserver)return;
 var g=cv.getContext('2d'),W=0,H=0,layers=[],nodes=[],edges=[],sparks=[],seen=true,last=0,raf=0,mx=-999,my=-999,rnd=function(a,b){return a+Math.random()*(b-a)};

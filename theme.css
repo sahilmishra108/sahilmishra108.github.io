@@ -370,8 +370,8 @@ dfn{font-style:normal;background:linear-gradient(transparent 52%,var(--hi) 52% 9
 .seek{margin-left:6px}
 }
 /* One evening, the same as on sahilmishra108.github.io: sunset at the top, night further down, brass, wood and one warm bulb */
-:root{--paper:#0c1016;--sheet:#1a202b;--ink:#f8f9f6;--ink2:#d0d5d2;--faded:#a3aaa7;--red:#e9b35f;--gold:#e9b35f;--coal:#1d1204;--butter:#1a202b;--hi:rgba(233,179,95,.34);--wine:#0c1016;--cream:#f8f9f6;--rule:rgba(255,255,255,.3);--faint:rgba(255,255,255,.13);--pop:#e9b35f;--line:rgba(255,255,255,.13);--bar:rgba(13,15,22,.94);--text:"Google Sans","Tiro Devanagari Hindi",system-ui,sans-serif;--black:UnifrakturMaguntia,Georgia,serif;--ease:cubic-bezier(.22,.8,.3,1);--sun:linear-gradient(90deg,rgba(24,10,26,.34),transparent 56%),radial-gradient(75% 46% at 68% 92%,rgba(255,196,112,.5),transparent),linear-gradient(#1d2140,#33294f 24%,#6b3355 46%,#ad4a4c 64%,#dd7a45 80%,#efa95c);--dark:linear-gradient(#0a0d13,#0d1219 60%,#121823);--wood:linear-gradient(135deg,#6b4a2c,#3b2614 46%,#5a3c22);--brass:linear-gradient(105deg,#b98a34,#f6da94 28%,#d2a34d 58%,#f0cf83)}
-.day{--paper:#f7f6f3;--sheet:#eceae4;--ink:#171b22;--ink2:#3a414b;--faded:#5f6670;--red:#8a4a12;--butter:#eceae4;--hi:rgba(233,179,95,.6);--rule:rgba(23,27,34,.35);--faint:rgba(23,27,34,.15);--pop:#96500f;--line:rgba(23,27,34,.15);--bar:rgba(247,246,243,.96)}
+:root{--paper:#0c1016;--sheet:#1a202b;--ink:#f8f9f6;--ink2:#d0d5d2;--faded:#a3aaa7;--red:#e9b35f;--gold:#e9b35f;--coal:#1d1204;--butter:#1a202b;--hi:rgba(233,179,95,.34);--wine:#0c1016;--cream:#f8f9f6;--rule:rgba(255,255,255,.3);--faint:rgba(255,255,255,.13);--pop:#e9b35f;--line:rgba(255,255,255,.13);--bar:rgba(13,15,22,.98);--text:"Google Sans","Tiro Devanagari Hindi",system-ui,sans-serif;--black:UnifrakturMaguntia,Georgia,serif;--ease:cubic-bezier(.22,.8,.3,1);--sun:linear-gradient(90deg,rgba(24,10,26,.34),transparent 56%),radial-gradient(75% 46% at 68% 92%,rgba(255,196,112,.5),transparent),linear-gradient(#1d2140,#33294f 24%,#6b3355 46%,#ad4a4c 64%,#dd7a45 80%,#efa95c);--dark:linear-gradient(#0a0d13,#0d1219 60%,#121823);--wood:linear-gradient(135deg,#6b4a2c,#3b2614 46%,#5a3c22);--brass:linear-gradient(105deg,#b98a34,#f6da94 28%,#d2a34d 58%,#f0cf83)}
+.day{--paper:#f7f6f3;--sheet:#eceae4;--ink:#171b22;--ink2:#3a414b;--faded:#5f6670;--red:#8a4a12;--butter:#eceae4;--hi:rgba(233,179,95,.6);--rule:rgba(23,27,34,.35);--faint:rgba(23,27,34,.15);--pop:#96500f;--line:rgba(23,27,34,.15);--bar:rgba(247,246,243,.98)}
 html{background:var(--paper);overflow-x:clip}
 body{background:none;font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--gold);color:#0c1016}
@@ -389,7 +389,7 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .stars{opacity:clamp(0,calc((var(--t) - .55)*2.2),.95);background-image:radial-gradient(1.2px 1.2px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,rgba(255,255,255,.7),transparent),radial-gradient(1.4px 1.4px at 196px 21px,rgba(255,236,200,.9),transparent),radial-gradient(1px 1px at 268px 148px,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 326px 228px,rgba(255,255,255,.75),transparent);background-size:360px 260px}
 .day .evening{display:none}
 /* menu */
-.top{height:62px;background:var(--bar);transition:background-color .4s}
+.top{height:62px;background:var(--bar);transition:background-color .25s}
 .top .in{padding-top:9px;padding-bottom:9px}
 .js .top:not(.solid):not(:has(.nav.open)){background:none}
 .top:has(.nav.open){height:auto}
@@ -487,7 +487,7 @@ main a{color:var(--ink);text-decoration-color:var(--pop)}
 .body h2{font-weight:600;letter-spacing:-.03em}
 .body blockquote{font-weight:500;letter-spacing:-.015em}
 .body figure>svg{background:#151b26;border-radius:14px}
-.body figure>img{border-radius:3px;padding:clamp(9px,1.3vw,16px);background:var(--wood);box-shadow:inset 0 0 0 1px rgba(255,226,170,.28),0 20px 36px rgba(0,0,0,.34)}
+.body figure>img,.body figure.photo img{border-radius:3px;padding:clamp(9px,1.3vw,16px);background:var(--wood);box-shadow:inset 0 0 0 1px rgba(255,226,170,.28),0 20px 36px rgba(0,0,0,.34)}
 .body figure:not(.photo)>img{aspect-ratio:auto}
 .note{border-color:var(--pop)}
 .note b,.paper dt{color:var(--pop);font-weight:600}
