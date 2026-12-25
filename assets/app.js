@@ -48,13 +48,33 @@ $("#timeline").innerHTML = ME.jobs.map(j => `
 $("#aboutBody").innerHTML = `
   <div class="words" data-in>${ME.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
   <dl class="skills" data-in>${ME.skills.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
-$("#credsGrid").innerHTML = ME.certificates.map(c => `
-  <article class="cred" data-in>
-    <p class="when">${esc(c.date)}</p>
-    <div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>
-    <div class="jlinks">${out(c.url, "View certificate ↗")}</div>
-  </article>`).join("");
-$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><small>${esc(kind)}</small>${esc(text)}</a>`).join("");
+$("#wall").innerHTML = ME.certificates.map(c => `
+  <a class="framed" data-in href="${esc(c.url)}" target="_blank" rel="noopener">
+    <span class="frame"><img src="${esc(c.img)}" alt="Certificate: ${esc(c.title)}" width="1120" height="800" loading="lazy"></span>
+    <b>${esc(c.title)}</b><span>${esc(c.text)}</span>
+  </a>`).join("");
+$("#passes").innerHTML = ME.extras.map(x => `
+  <li class="hook" style="--c:${x.color}"><article class="pass">
+    <p class="event">${esc(x.at)}</p>
+    <div><h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p><p>${esc(x.text)}</p><p class="mono">${esc(x.date)}</p></div>
+  </article></li>`).join("");
+$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><small>${esc(kind)}</small><b>${esc(text)}</b><i aria-hidden="true"></i></a>`).join("");
+
+/* the record player: pick a song and the arm comes down; pick it again to stop */
+{
+  let now = -1;
+  $("#songs").innerHTML = ME.songs.map(([t, a], i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><b>${esc(t)}</b><small>${esc(a)}</small></button></li>`).join("");
+  const paint = () => { $("#deck").classList.toggle("on", now > -1); $$("#songs button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === now)); };
+  const stop = () => { now = -1; $("#npVideo").innerHTML = ""; $("#np").classList.remove("show"); paint(); };
+  $("#songs").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (+b.dataset.i === now) return stop();
+    const [t, a, id] = ME.songs[now = +b.dataset.i];
+    $("#npVideo").innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(t)}"></iframe>`;
+    $("#npTitle").textContent = t; $("#npArtist").textContent = a; $("#np").classList.add("show"); paint();
+  };
+  $("#npClose").onclick = stop;
+}
 
 /* menu */
 const menu = open => { $(".nav").classList.toggle("open", open); $("#menuBtn").setAttribute("aria-expanded", open); };

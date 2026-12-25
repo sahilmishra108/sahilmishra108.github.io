@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=23">
+<link rel="stylesheet" href="assets/style.css?v=24">
 </head>
 <body>
 <header class="nav">
@@ -87,7 +87,19 @@
 
   <section class="sec" id="creds">
     <h2 class="title" data-in>Certificates</h2>
-    <div id="credsGrid"></div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <section class="sec hooks" id="extras">
+    <h2 class="title" data-in>Extra-curricular</h2>
+    <ul class="passes" id="passes"></ul>
+  </section>
+
+  <section class="sec" id="music">
+    <div class="record">
+      <div class="deck" id="deck" aria-hidden="true"><span class="disc"></span><span class="arm"></span><span class="knob"></span></div>
+      <div><h2>On repeat</h2><ul class="songs" id="songs"></ul></div>
+    </div>
   </section>
 
   <section class="end" id="contact">
@@ -106,6 +118,11 @@
   </blockquote>
 </footer>
 
+<div class="np" id="np" aria-live="polite">
+  <div id="npVideo"></div>
+  <div class="np-info"><div><b id="npTitle"></b><small id="npArtist"></small></div><button type="button" id="npClose" aria-label="stop the music">✕</button></div>
+</div>
+
 <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Ask Sahil's AI">
   <header><div>Ask my AI<small>a tiny bot that knows about Sahil</small></div><button id="aiClose" aria-label="close">×</button></header>
   <a class="cv-bar" id="cvBar" download>Download Sahil's resume (PDF)</a>
@@ -114,11 +131,11 @@
   <form id="aiForm"><input id="aiInput" placeholder="ask me anything about Sahil…" autocomplete="off"><button>➤</button></form>
 </div>
 
-<script src="assets/data.js?v=23"></script>
-<script src="assets/app.js?v=23"></script>
-<script src="assets/doors.js?v=23"></script>
-<script src="assets/chat.js?v=23"></script>
-<script src="assets/light.js?v=23"></script>
-<script src="assets/fx.js?v=23"></script>
+<script src="assets/data.js?v=24"></script>
+<script src="assets/app.js?v=24"></script>
+<script src="assets/doors.js?v=24"></script>
+<script src="assets/chat.js?v=24"></script>
+<script src="assets/light.js?v=24"></script>
+<script src="assets/fx.js?v=24"></script>
 </body>
 </html>

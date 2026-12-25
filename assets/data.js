@@ -5,23 +5,18 @@ const ME = {
   // the white card in the header: "I build AI that ..."
   roles: ["reaches real people.", "reads ICU monitors.", "screens brain MRIs.", "writes literature reviews.", "preps you for interviews.", "plans your workouts.", "helps buses run on time."],
 
-  // the doors: a click opens `link` in a new tab; `points` show when the mouse rests on a door
+  // the doors: a click opens `link` in a new tab
   projects: [
     { name: "e-Vilochan", tagline: "the smart ICU", color: "#2a4a78",
-      link: "https://e-vilochan-frontend.onrender.com/", code: "https://github.com/sahilmishra108/e-Vilochan",
-      points: ["Reads bedside monitors with OCR", "Turns vitals into clinical notes", "Sends alerts in under 3 seconds", "Top 20 in the Meta AI Challenge"] },
+      link: "https://e-vilochan-frontend.onrender.com/", code: "https://github.com/sahilmishra108/e-Vilochan" },
     { name: "Vyora", tagline: "the AI career coach", color: "#5d4c6b",
-      link: "https://saarthi-ze3m.vercel.app", code: "https://github.com/sahilmishra108/saarthi",
-      points: ["ATS-friendly resumes, ready as PDF", "Cover letters matched to the job", "Mock interviews with feedback", "English, Hindi and Spanish"] },
+      link: "https://saarthi-ze3m.vercel.app", code: "https://github.com/sahilmishra108/saarthi" },
     { name: "FitMate", tagline: "your AI personal trainer", color: "#6f9079",
-      link: "https://fitmate-five.vercel.app", code: "https://github.com/sahilmishra108/fitmate",
-      points: ["Eight questions, by voice or text", "A full week of workouts", "A diet plan with calories and macros", "Speaks English and Hindi"] },
+      link: "https://fitmate-five.vercel.app", code: "https://github.com/sahilmishra108/fitmate" },
     { name: "DocuPilot", tagline: "your AI research assistant", color: "#c4602f",
-      link: "https://docupilot-6jbx.onrender.com", code: "https://github.com/sahilmishra108/Docupilot",
-      points: ["Finds papers on arXiv", "Reads their full text", "Writes a cited LaTeX review", "Answers with page numbers"] },
+      link: "https://docupilot-6jbx.onrender.com", code: "https://github.com/sahilmishra108/Docupilot" },
     { name: "NeuroScan", tagline: "brain tumor screening", color: "#8a2f3f",
-      link: "https://neuroscan-aqxo.onrender.com", code: "https://github.com/sahilmishra108/Brain-Tumor-Classification-Using-Deep-Learning",
-      points: ["92% cross-validated accuracy", "Shows where it looked", "Printable report", "Runs free on a 512 MB server"] }
+      link: "https://neuroscan-aqxo.onrender.com", code: "https://github.com/sahilmishra108/Brain-Tumor-Classification-Using-Deep-Learning" }
   ],
 
   jobs: [
@@ -49,15 +44,33 @@ const ME = {
     ["Languages", "Python, C++, C, SQL"]
   ],
 
+  // framed on the wall; `img` is the picture in the frame
   certificates: [
-    { title: "OCI Certified Generative AI Professional", date: "Aug 2025", text: "Oracle University certification in LLMs, RAG and building GenAI apps on OCI. Valid till Aug 2027.", url: "certificates/oracle-genai.pdf" },
-    { title: "Top 20 Finalist, UNLEASH LLM Innovation Challenge 2026", date: "2026", text: "With Meta, IndiaAI and AICTE, run by 1M1B. e-Vilochan, my Smart ICU, made the national Top 20.", url: "certificates/unleash-llm-top20.pdf" },
-    { title: "Technical Brand Promoter, Qualcomm at the India AI Impact Summit 2026", date: "Feb 2026", text: "Explained Snapdragon processors and on-device AI to industry professionals and visitors.", url: "certificates/qualcomm-ai-summit.jpg" }
+    { title: "OCI Certified Generative AI Professional", text: "Oracle University, August 2025. Valid till August 2027.", img: "images/certs/oracle.webp", url: "certificates/oracle-genai.pdf" },
+    { title: "Top 20 Finalist, UNLEASH LLM Innovation Challenge", text: "With Meta, IndiaAI and AICTE, 2026. For e-Vilochan, my Smart ICU.", img: "images/certs/unleash.webp", url: "certificates/unleash-llm-top20.pdf" }
+  ],
+
+  // extra-curricular: the passes on the hooks
+  extras: [
+    { role: "Technical Brand Promoter", org: "Qualcomm", at: "India AI Impact Summit 2026", date: "Feb 2026", color: "#2f5489", text: "Explained Snapdragon processors and on-device AI to industry professionals and visitors." },
+    { role: "Team Supervisor", org: "JBM stall", at: "Bharat Mobility Global Expo 2025", date: "Jan 2025", color: "#b9562a", text: "Led a team of 12: schedules, product demos, inventory and a lot of very curious visitors." },
+    { role: "Content Writer", org: "InAmigos Foundation", at: "Internship", date: "Dec 2024 – Jan 2025", color: "#4a6d55", text: "Wrote content for the foundation as an intern." }
+  ],
+
+  // the record player: title, artist, YouTube id (the part after "watch?v=")
+  songs: [
+    ["Gravity", "John Mayer", "_iGOWk-r614"],
+    ["Slow Dancing in a Burning Room", "John Mayer", "aEi646akxko"],
+    ["Human Nature", "Michael Jackson", "YNzuiRuQNYY"],
+    ["Beat It", "Michael Jackson", "oRdxUFDoQe0"],
+    ["Deewana Hua Badal", "Mohammed Rafi, Asha Bhosle", "idC4iAUGc6g"],
+    ["Khoya Khoya Chand", "Mohammed Rafi", "jgINHfzMQuQ"]
   ],
 
   contacts: [
     ["Email", "sahilkrmishra108@gmail.com", "mailto:sahilkrmishra108@gmail.com"],
     ["LinkedIn", "sahil-kr-mishra108", "https://www.linkedin.com/in/sahil-kr-mishra108/"],
-    ["GitHub", "sahilmishra108", "https://github.com/sahilmishra108"]
+    ["GitHub", "sahilmishra108", "https://github.com/sahilmishra108"],
+    ["Résumé", "Open the PDF", "Sahil_Mishra_Resume.pdf"]
   ]
 };
