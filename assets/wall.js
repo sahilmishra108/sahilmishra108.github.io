@@ -82,7 +82,9 @@
     if (U) { canvas.width = w * k; canvas.height = h * k; gl.viewport(0, 0, canvas.width, canvas.height); }
     wake();
   }
+  let last = 0;
   function step(now) {
+    const dt = Math.min(.2, Math.max(.008, (now - last) / 1000)); last = now;   // seconds since the last picture, so slow machines keep pace
     const goal = Math.min(1, Math.max(0, scrollY / end)), ease = still ? 1 : .14;
     set = set === null ? goal : set + (goal - set) * ease;
     y = y === null ? scrollY : y + (scrollY - y) * (still ? 1 : .35);
@@ -90,13 +92,13 @@
     const age = (now - since) / 1000;
     if (still) on = lit ? 1 : 0;
     else if (lit) { const f = age / .09, i = Math.floor(f); on = i >= 7 ? 1 : FLICKER[i] + (FLICKER[i + 1] - FLICKER[i]) * (f - i); }
-    else on = Math.max(0, on - .06);
+    else on = Math.max(0, on - dt * 3.6);
     // the cord swings a little when the page moves
     const push = scrollY - lastY; lastY = scrollY;
     if (!still) { spin += Math.max(-60, Math.min(60, push)) * .012 - turn * .018; spin *= .965; turn = Math.max(-9, Math.min(9, turn + spin)); }
     cord.classList.toggle("past", scrollY > 260);
     lamp.style.transform = `rotate(${turn.toFixed(2)}deg)`; const want = root.classList.contains("lit") ? 1 : 0;
-    room = still ? want : want > room ? Math.min(1, room + .05) : Math.max(0, room - .05);
+    room = still ? want : want > room ? Math.min(1, room + dt / .4) : Math.max(0, room - dt / .4);
     lamp.style.setProperty("--on", Math.max(on, room).toFixed(3));
     if (U) {
       const R = small ? w * .37 : Math.min(h * .33, w * .24), top = small ? h * .19 : h * .37, b = glass.getBoundingClientRect();
