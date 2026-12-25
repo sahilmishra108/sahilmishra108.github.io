@@ -196,15 +196,13 @@ $("#credsGrid").innerHTML = ME.postsA.map(p => `
   $("#npClose").onclick = stop;
 }
 
-/* ---------------- contact + footer ---------------- */
+/* ---------------- contact ---------------- */
 const kind = href => href.startsWith("mailto:") ? "Email" : href.includes("linkedin.com") ? "LinkedIn" : href.includes("github.com") ? "GitHub" : "Elsewhere";
 $("#links").innerHTML = ME.contacts.map(([, label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><small>${kind(href)}</small>${esc(label)}</a>`).join("");
 $("#idea").onsubmit = e => {
   e.preventDefault();
   location.href = `mailto:${ME.contacts[0][1]}?subject=${encodeURIComponent("Let's build something")}&body=${encodeURIComponent(e.target.querySelector("input").value)}`;
 };
-$("#quote").innerHTML = `“${esc(ME.quote[0])}”<small>${esc(ME.quote[1])}</small>`;
-$("#foot").innerHTML = `<span>handmade by ${esc(ME.name)} · ${new Date().getFullYear()} · no cookies, only coffee</span>`;
 console.log("%c^ if you're reading console logs on random websites, you're going places ;)", "font-size:14px;color:#e9b35f");
 
 /* ---------------- menu, chat shortcut ---------------- */
