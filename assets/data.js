@@ -48,20 +48,20 @@ const ME = {
     { name: "💬 Languages", title: "human & machine", text: "Python, C++, C, SQL. Fluent in prompt, conversational in regex." }
   ],
   jobs: [
-    { company: "IIT BHU", avatar: "images/jobs/iit-bhu.jpg", role: "Research Intern", dates: "May 2026 – Aug 2026 · Varanasi", bg: "#1b1b1d", c1: "#e63946", c2: "#f1faee",
+    { company: "IIT BHU", avatar: "images/jobs/iit-bhu.jpg", avatarAlt: "Wolverine", role: "Research Intern", dates: "May 2026 – Aug 2026 · Varanasi", bg: "#1b1b1d", c1: "#e63946", c2: "#f1faee",
 
       did: ["Working on a government-collaborative Smart Bus Transport Management System for APSRTC and the Andhra Pradesh Transport Department: fleet tracking, route optimisation and operational efficiency.",
             "Developing digital tools to streamline public transport operations, scheduling and resource utilisation.",
             "Implemented an XGBoost model, handled data pre-processing, and liaised with the Andhra Pradesh Transport Department."], cert: "certificates/iit-bhu-training.jpg", certLabel: "view IIT BHU certificate ↗",
       links: [{ url: "https://aianalysis.apsrtconline.in/", label: "see the live APSRTC AI analysis ↗", short: "APSRTC AI analysis — live ↗" }] },
-    { company: "PATH", avatar: "images/jobs/path.jpg", role: "Digital Health Intern", dates: "Sep 2025 – Feb 2026 · New Delhi", bg: "#0f3d5e", c1: "#2a9d8f", c2: "#e9c46a",
+    { company: "PATH", avatar: "images/jobs/path.jpg", avatarAlt: "Batman", role: "Digital Health Intern", dates: "Sep 2025 – Feb 2026 · New Delhi", bg: "#0f3d5e", c1: "#2a9d8f", c2: "#e9c46a",
 
       did: ["Contributed to FFQMS (Food Fortification Quality Management System) with batch-level traceability workflows and better supply-chain visibility across multi-state deployments.",
             "Designed the architecture for MANOPATH, an AI-powered mental-health chatbot for youth in Karnataka.",
             "Built e-Vilochan, an AI-driven Smart ICU combining Tesseract OCR, Qwen2.5-VL and Meta LLaMA insights, with real-time alerts on a Node.js + MySQL backend."], cert: "certificates/path-internship.jpg", certLabel: "view PATH internship letter ↗",
       links: [{ url: "https://food.fortification.in/", label: "see FFQMS live ↗", short: "FFQMS — live ↗" },
               { url: "https://www.manopath.info/", label: "see MANOPATH live ↗", short: "MANOPATH — live ↗" }] },
-    { company: "MAIT", avatar: "images/jobs/mait.jpg", role: "B.Tech · AI & Data Science", dates: "2022 – 2026 · Delhi", bg: "#3a1d4f", c1: "#f4a261", c2: "#264653",
+    { company: "MAIT", avatar: "images/jobs/mait.jpg", avatarAlt: "Spider-Man", role: "B.Tech · AI & Data Science", dates: "2022 – 2026 · Delhi", bg: "#3a1d4f", c1: "#f4a261", c2: "#264653",
 
       did: ["CGPA 8.53 / 10.", "Coursework: Operating Systems, COA, Algorithms, Compiler Design, DBMS, Computer Networks."] }
   ],
