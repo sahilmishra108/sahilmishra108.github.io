@@ -56,7 +56,7 @@ $("#wall").innerHTML = ME.certificates.map(c => `
 $("#passes").innerHTML = ME.extras.map(x => `
   <li class="hook" style="--c:${x.color}"><article class="pass">
     <p class="event">${esc(x.at)}</p>
-    <div><h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p><p>${esc(x.text)}</p><p class="mono">${esc(x.date)}</p></div>
+    <div><h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p><p>${esc(x.text)}</p>${x.date ? `<p class="mono">${esc(x.date)}</p>` : ""}</div>
   </article></li>`).join("");
 $("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(kind)}</b><small>${esc(text)}</small></a>`).join("");
 

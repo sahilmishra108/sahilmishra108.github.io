@@ -52,6 +52,7 @@ const ME = {
 
   // extra-curricular: the passes on the hooks
   extras: [
+    { role: "Associate, Strategy and Operations", org: "Mindshare India", at: "NGO for children's education", date: "", color: "#6b4a7d", text: "Strategy and operations for an NGO that helps children get an education." },
     { role: "Technical Brand Promoter", org: "Qualcomm", at: "India AI Impact Summit 2026", date: "Feb 2026", color: "#2f5489", text: "Explained Snapdragon processors and on-device AI to industry professionals and visitors." },
     { role: "Team Supervisor", org: "JBM stall", at: "Bharat Mobility Global Expo 2025", date: "Jan 2025", color: "#b9562a", text: "Led a team of 12: schedules, product demos, inventory and a lot of very curious visitors." },
     { role: "Content Writer", org: "InAmigos Foundation", at: "Internship", date: "Dec 2024 – Jan 2025", color: "#4a6d55", text: "Wrote content for the foundation as an intern." }

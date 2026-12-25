@@ -11,6 +11,7 @@ Experience:
 - Technical Brand Promoter for Qualcomm at the India AI Impact Summit 2026, New Delhi, Feb 2026: explained Snapdragon processors, on-device AI and benchmarks to visitors.
 - AI/ML Intern, CantiLever, Jun - Aug 2025: credit-card fraud detection and sentiment analysis models.
 - Team Supervisor, Bharat Mobility Global Expo 2025 (JBM stall), Jan 2025: led a 12-member team.
+- Associate, Strategy and Operations, Mindshare India: an NGO that helps children get an education (extra-curricular; dates not given).
 - Content Writer intern, InAmigos Foundation, Dec 2024 - Jan 2025. Accenture Data Analytics and Visualization job simulation, Oct 2024.
 
 Projects:
