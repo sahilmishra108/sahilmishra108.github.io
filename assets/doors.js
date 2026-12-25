@@ -53,7 +53,7 @@
       const f = door.querySelector(".arch").getBoundingClientRect();
       return `translate(${f.left + f.width / 2 - to.left - to.width / 2}px,${f.top + f.height / 2 - to.top - to.height / 2}px) scale(${f.width / to.width})`;
     };
-    const go = (el, frames, duration, easing = EASE) => el.animate(frames, { duration, easing, fill: "forwards" }).finished.catch(() => { /* taken away early */ });
+    const go = (el, frames, duration, easing = EASE) => { el.animate(frames, { duration, easing, fill: "forwards" }); return wait(duration + 30); };   // by the clock: a window that is not being drawn never "finishes"
     door.style.visibility = "hidden";
 
     go(dim, { opacity: [0, 1] }, 600);

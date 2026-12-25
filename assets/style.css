@@ -72,6 +72,7 @@ button{cursor:pointer}
 .stars{opacity:clamp(0,calc((var(--t) - .55)*2.2),.95);background-image:radial-gradient(1.2px 1.2px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,rgba(255,255,255,.7),transparent),radial-gradient(1.4px 1.4px at 196px 21px,rgba(255,236,200,.9),transparent),radial-gradient(1px 1px at 268px 148px,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 66px 190px,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 326px 228px,rgba(255,255,255,.75),transparent);background-size:360px 260px;-webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
 .skyline{position:absolute;left:0;bottom:0;width:100%;height:min(58vh,36vw + 130px);fill:#1a1420;opacity:clamp(0,calc((1 - var(--t))*3.2),1)}
 .skyline .bird{fill:none;stroke:#2a1c30;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:599px){.skyline .bird{display:none}}
 
 /* header: his name across the sky, with him between the two words */
 .hero{--fs:min(12.2vw,27vh);position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
