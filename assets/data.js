@@ -170,9 +170,9 @@ ME.github = { user: "sahilmishra108", hide: ["sahilmishra108", "sahilmishra108.g
 
 /* what each door says when you stop in front of it, its colour, and the little scene in its room */
 ME.doors = {
-  "e-Vilochan": { color: "#7a2531", art: "icu", points: ["Reads bedside monitors with OCR", "Turns vitals into clinical notes", "Sends alerts in under 3 seconds", "Top 20 in the Meta AI Challenge"] },
-  "Vyora": { color: "#1d6064", art: "career", points: ["ATS-friendly resumes, ready as PDF", "Cover letters matched to the job", "Mock interviews with feedback", "English, Hindi and Spanish"] },
-  "FitMate": { color: "#b0742a", art: "gym", points: ["Eight questions, by voice or text", "A full week of workouts", "A diet plan with calories and macros", "Speaks English and Hindi"] },
-  "DocuPilot": { color: "#2b4579", art: "papers", points: ["Finds papers on arXiv", "Reads their full text", "Writes a cited LaTeX review", "Answers with page numbers"] },
-  "NeuroScan": { color: "#3f6148", art: "brain", points: ["92% cross-validated accuracy", "Shows where it looked", "Printable report", "Runs free on a 512 MB server"] }
+  "e-Vilochan": { color: "#2a4a78", art: "icu", points: ["Reads bedside monitors with OCR", "Turns vitals into clinical notes", "Sends alerts in under 3 seconds", "Top 20 in the Meta AI Challenge"] },
+  "Vyora": { color: "#5d4c6b", art: "career", points: ["ATS-friendly resumes, ready as PDF", "Cover letters matched to the job", "Mock interviews with feedback", "English, Hindi and Spanish"] },
+  "FitMate": { color: "#6f9079", art: "gym", points: ["Eight questions, by voice or text", "A full week of workouts", "A diet plan with calories and macros", "Speaks English and Hindi"] },
+  "DocuPilot": { color: "#c4602f", art: "papers", points: ["Finds papers on arXiv", "Reads their full text", "Writes a cited LaTeX review", "Answers with page numbers"] },
+  "NeuroScan": { color: "#8a2f3f", art: "brain", points: ["92% cross-validated accuracy", "Shows where it looked", "Printable report", "Runs free on a 512 MB server"] }
 };

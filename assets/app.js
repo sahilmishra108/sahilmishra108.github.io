@@ -55,13 +55,10 @@ function ago(iso) {
 let latest = null;
 function paintNow() {   // what is happening right now
   const d = new Date(), zone = { timeZone: "Asia/Kolkata" };
-  const hour = +new Intl.DateTimeFormat("en-GB", { ...zone, hour: "2-digit", hourCycle: "h23" }).format(d);
   const time = new Intl.DateTimeFormat("en-US", { ...zone, hour: "numeric", minute: "2-digit" }).format(d);
-  $("#clock").textContent = `Delhi ${time}`;
-  const mood = [...ME.moods].reverse().find(([from]) => hour >= from);
-  $("#nowLine").innerHTML = `<p><small>Right now in Delhi</small>${esc(time)}, ${esc(mood[1])}</p>` +
-    `<p><small>Best way to see this page</small>Scroll slowly, the sun sets</p>` +
-    (latest ? `<p><small>Latest push</small>${out(latest.url, latest.name)}, pushed ${ago(latest.pushed)}</p>` : "");
+  const day = new Intl.DateTimeFormat("en-GB", { ...zone, day: "numeric", month: "long", year: "numeric" }).format(d);
+  $("#clock").innerHTML = `Delhi time <b>${esc(time)}</b><i>${esc(day)}</i>`;
+  if (latest) $("#push").innerHTML = `Last push ${ago(latest.pushed)}: ${out(latest.url, latest.name)}`;
 }
 paintNow(); setInterval(paintNow, 30000);
 
@@ -84,7 +81,7 @@ $("#timeline").innerHTML = ME.jobs.map(j => `
   <li class="job" data-year="${/\d{4}/.exec(j.dates)[0]}" data-span="${esc(j.dates.split(" · ")[0])}">
     ${j.avatar ? `<div class="face"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt || "")}" width="260" height="260"></div>` : ""}
     <div class="jbody">
-      <p class="when">${esc(j.dates.replace(" · ", ", "))}</p>
+      <p class="mono">${esc(j.dates.replace(" · ", ", "))}</p>
       <h3>${esc(j.role)}</h3><p class="where">${esc(j.company)}</p>
       <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="jlinks">${(j.links || []).map(l => out(l.url, l.label, "more")).join("")}${j.cert ? out(j.cert, j.certLabel || "certificate ↗", "more") : ""}</div>
@@ -102,7 +99,7 @@ $("#timeline").innerHTML = ME.jobs.map(j => `
     jobs.forEach((j, k) => j.classList.toggle("on", k === at));
     [...jobs[at].dataset.year].forEach((n, k) => year.children[k].firstChild.style.transform = `translateY(${-n * 10}%)`);
     $("#span").textContent = jobs[at].dataset.span;
-    $("#count span").textContent = `${at + 1} of ${jobs.length}`;
+    $("#count span").innerHTML = `<b>0${at + 1}</b> / 0${jobs.length}`;
     $("#count i").style.setProperty("--p", (at + 1) / jobs.length);
   };
 }
@@ -208,7 +205,7 @@ $("#idea").onsubmit = e => {
 };
 $("#quote").innerHTML = `“${esc(ME.quote[0])}”<small>${esc(ME.quote[1])}</small>`;
 $("#foot").innerHTML = `<span>handmade by ${esc(ME.name)} · ${new Date().getFullYear()} · no cookies, only coffee</span>`;
-console.log("%c^ if you're reading console logs on random websites, you're going places ;)", "font-size:14px;color:#ffc928");
+console.log("%c^ if you're reading console logs on random websites, you're going places ;)", "font-size:14px;color:#e9b35f");
 
 /* ---------------- menu, chat shortcut ---------------- */
 const menu = open => { $(".nav").classList.toggle("open", open); $("#menuBtn").setAttribute("aria-expanded", open); };
