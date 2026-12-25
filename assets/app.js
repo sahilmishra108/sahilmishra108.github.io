@@ -107,9 +107,11 @@ const cards = $$(".pcard");
 /* ---------------- experience timeline ---------------- */
 $("#timeline").innerHTML = ME.jobs.map(j => `
   <article class="job" data-in>
-    ${j.avatar ? `<div class="face"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt || "")}" width="260" height="260"></div>` : ""}
-    <div class="jbody">
+    <div class="jside">
       <p class="when">${esc(j.dates)}</p>
+      ${j.avatar ? `<div class="face glow"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt || "")}" width="260" height="260"></div>` : ""}
+    </div>
+    <div class="jbody">
       <h3>${esc(j.role)}</h3><p class="where">${esc(j.company)}</p>
       <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="jlinks">${(j.links || []).map(l => out(l.url, l.label, "more")).join("")}${j.cert ? out(j.cert, j.certLabel || "certificate ↗", "more") : ""}</div>
@@ -247,15 +249,3 @@ addEventListener("load", queue);
 $("#aiClose").addEventListener("click", queue);
 
 onScroll();
-
-/* ---------------- the light changes colour from section to section ---------------- */
-{
-  const LIGHT = { about: ["#0a6466", "#a5142f"], play: ["#2a3699", "#0a6466"], projects: ["#b3401d", "#5a1a62"], work: ["#8c1130", "#2a3699"], creds: ["#0a6466", "#b3401d"], code: ["#5a1a62", "#0a6466"], music: ["#a5142f", "#2a3699"] };
-  const room = $(".light");
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const [one, two] = LIGHT[e.target.id];
-    room.style.setProperty("--l1", one); room.style.setProperty("--l2", two);
-  }), { rootMargin: "-45% 0px -45% 0px" });
-  Object.keys(LIGHT).forEach(id => io.observe($("#" + id)));
-}
