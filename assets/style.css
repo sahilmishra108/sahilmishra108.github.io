@@ -75,6 +75,7 @@ button{cursor:pointer}
 /* header: his name across the sky, with him between the two words */
 .hero{--fs:min(12.2vw,27vh);position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
 .hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(12,11,17,.92) 88%)}
+.net{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
 .hero h1{position:absolute;z-index:1;left:4vw;right:4vw;top:max(96px,13.5vh);display:flex;gap:.2em;font-size:var(--fs);font-weight:700;line-height:.92;letter-spacing:-.055em;white-space:nowrap}
 .hero h1 small{position:absolute;left:.1em;bottom:calc(100% - .02em);left:4px;font-size:clamp(20px,2vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
 .nm span{display:inline-block}

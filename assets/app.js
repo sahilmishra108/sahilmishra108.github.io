@@ -16,7 +16,7 @@ const out = (href, text, cls = "more") => `<a class="${cls}" href="${esc(href)}"
   if (!calm) setInterval(() => {
     if (document.hidden) return;
     const next = ME.roles[i = (i + 1) % ME.roles.length];
-    under.textContent = next; pad.classList.add("flip");
+    under.textContent = next; pad.classList.add("flip"); document.dispatchEvent(new Event("flip"));
     setTimeout(() => { top.textContent = next; pad.classList.remove("flip"); }, 720);
   }, 3600);
 }
