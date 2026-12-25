@@ -1,10 +1,12 @@
-/* Light in the room: the bulb over the story comes on when you get there,
-   and at the very end Sahil signs the page. */
+/* One evening: the sun goes down as you scroll, it is night by the time you reach the story and the
+   bulb comes on, and at the very end Sahil signs the page. */
 {
-  const work = $("#work"), line = $("#timeline");
+  const work = $("#work"), line = $("#timeline"), evening = $(".evening");
   let queued = false;
   function draw() {
     queued = false;
+    const night = work.offsetTop + innerHeight * .1;   // where it is fully dark
+    evening.style.setProperty("--t", Math.min(1, Math.max(0, scrollY / night)).toFixed(4));
     const r = line.getBoundingClientRect();   // the bright dot runs down the line with you
     line.style.setProperty("--at", Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height)).toFixed(4));
   }

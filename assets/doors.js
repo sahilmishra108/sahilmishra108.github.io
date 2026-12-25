@@ -5,18 +5,25 @@
   hall.innerHTML = `<div class="doors">${list.map(p => `
       <div class="bay" id="${slug(p.name)}">
         <a class="door" href="${esc(p.link)}" target="_blank" rel="noopener" style="--c:${p.color}" aria-label="Open the ${esc(p.name)} website, ${esc(p.tagline)} (new tab)">
-          <span class="arch"><span class="way"><span class="leaf"><span class="flutes"></span><span class="plate">${esc(p.name)}</span><span class="lever"></span></span></span></span>
+          <span class="arch"><span class="way"><span class="room"><img src="images/doors/${slug(p.name)}.webp" alt="" width="440" height="264" loading="lazy"></span><span class="leaf"><span class="flutes"></span><span class="plate">${esc(p.name)}</span><span class="lever"></span></span></span></span><span class="spill"></span>
         </a>
         <p class="cap"><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span>${out(p.code, "Code ↗")}</p>
       </div>`).join("")}</div>`;
 
-  /* the door swings as the site opens, and is shut again when you come back */
-  $$(".bay").forEach(b => {
-    const door = b.querySelector(".door");
-    const swing = () => { b.classList.add("open"); clearTimeout(b.shut); b.shut = setTimeout(() => b.classList.remove("open"), 1500); };
-    door.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) swing(); });
-    door.addEventListener("click", swing);
-  });
+  /* the door swings open on its lit room, then the site opens; it is shut again when you come back */
+  $$(".bay").forEach(b => b.querySelector(".door").addEventListener("click", e => {
+    if (calm || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (b.classList.contains("open")) return;
+    const url = e.currentTarget.href;
+    b.classList.add("open");
+    setTimeout(() => {
+      const w = open(url, "_blank");
+      if (w) w.opener = null; else location.href = url;   // a blocked new tab must not mean a dead door
+      setTimeout(() => b.classList.remove("open"), 900);
+    }, 880);
+  }));
+  addEventListener("pageshow", () => $$(".bay").forEach(b => b.classList.remove("open")));
 
   /* sites on free Render servers fall asleep: knock early, so they are up by the time a door is opened */
   let knocked = 0;

@@ -58,7 +58,7 @@ $("#passes").innerHTML = ME.extras.map(x => `
     <p class="event">${esc(x.at)}</p>
     <div><h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p><p>${esc(x.text)}</p><p class="mono">${esc(x.date)}</p></div>
   </article></li>`).join("");
-$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><small>${esc(kind)}</small><b>${esc(text)}</b><i aria-hidden="true"></i></a>`).join("");
+$("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(kind)}</b><small>${esc(text)}</small></a>`).join("");
 
 /* the record player: pick a song and the arm comes down; pick it again to stop */
 {
