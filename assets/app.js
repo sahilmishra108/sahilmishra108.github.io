@@ -8,9 +8,6 @@ const AI_API = "https://sahil-portfolio-ai.vercel.app/api";
 const out = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text).replace(/ ↗/g, "\u00a0↗")}</a>`;
 const scrollToEl = el => el.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 const plain = s => String(s).replace(/^[^\p{L}\p{N}]+/u, "");   // drop a leading emoji
-const roman = i => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][i] || i + 1;
-const gap = i => `style="--delay:${(i % 3) * .1}s"`;            // neighbours fade in one after another
-const inOneYear = new Date(); inOneYear.setFullYear(inOneYear.getFullYear() + 1);
 
 /* ---------------- hero ---------------- */
 let tone = "casual";
@@ -20,8 +17,6 @@ function setTone(t) {
   const box = $("#introText");
   box.classList.add("swap");
   setTimeout(() => { box.innerHTML = ME.intro[t].map(p => `<p>${p}</p>`).join(""); box.classList.remove("swap"); }, 180);
-  $("#caption").textContent = t === "ats" ? ME.chips.ats.map(plain).join(" · ") : ME.penNote;
-  $("#caption").dataset.tone = t;
 }
 $$(".tone button").forEach(b => b.onclick = () => setTone(b.dataset.t));
 setTone("casual");
@@ -55,47 +50,36 @@ function ago(iso) {
   return rel.format(Math.round(days / 365), "year");
 }
 let latest = null;
-function paintNow() {   // today's date on the masthead, and the little column of news
+function paintNow() {   // what is happening right now
   const d = new Date(), zone = { timeZone: "Asia/Kolkata" };
   const hour = +new Intl.DateTimeFormat("en-GB", { ...zone, hour: "2-digit", hourCycle: "h23" }).format(d);
   const time = new Intl.DateTimeFormat("en-US", { ...zone, hour: "numeric", minute: "2-digit" }).format(d);
   const mood = [...ME.moods].reverse().find(([from]) => hour >= from);
-  $("#today").textContent = "Delhi, " + new Intl.DateTimeFormat("en-GB", { ...zone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
-  $("#nowLine").innerHTML = `<p><small>At this hour</small>${esc(time)}, ${esc(mood[1])}</p>` +
-    (latest ? `<p><small>Last dispatch</small>${out(latest.url, latest.name)}, pushed ${ago(latest.pushed)}</p>` : "");
+  $("#nowLine").innerHTML = `<p><small>Right now in Delhi</small>${esc(time)}, ${esc(mood[1])}</p>` +
+    (latest ? `<p><small>Latest push</small>${out(latest.url, latest.name)}, pushed ${ago(latest.pushed)}</p>` : "");
 }
 paintNow(); setInterval(paintNow, 30000);
 
 /* ---------------- tools ---------------- */
-$("#stack").innerHTML = ME.stack.map(s => `<span>${esc(s)}</span>`).join(" ");
+$("#stack").innerHTML = `<div class="belt">${[0, 1].map(n => `<ul${n ? ' aria-hidden="true"' : ""}>${ME.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`).join("")}</div>`;
 
-/* ---------------- about: postage stamps, facts, library card ---------------- */
-const postmark = `<svg class="postmark" viewBox="0 0 130 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="38" cy="40" r="33"/><circle cx="38" cy="40" r="25"/><path d="M70 26q7-6 14 0t14 0 14 0 14 0M72 40q7-6 14 0t14 0 14 0 14 0M70 54q7-6 14 0t14 0 14 0 14 0"/></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="38" y="37">DELHI</text><text x="38" y="50">${new Date().getFullYear()}</text></g></svg>`;
-const stamp = (s, i) => `<div class="stamp-wrap" ${i === 1 ? 'id="repoStat"' : ""}><div class="stamp"><div class="face"><b>${esc((s.prefix || "") + s.value + (s.suffix || ""))}</b><span>${esc(s.label)}</span></div></div>${i === 1 ? postmark : ""}</div>`;
+/* ---------------- about: numbers, facts, coursework ---------------- */
+const stat = (s, i) => `<div class="stat" data-in ${i === 1 ? 'id="repoStat"' : ""}><b>${esc(s.prefix || "")}<span data-count="${s.value}">${s.value}</span>${esc(s.suffix || "")}</b><p>${esc(s.label)}</p></div>`;
 $("#aboutBody").innerHTML =
-  `<div class="figures" data-reveal>` +
+  `<div class="stats">` +
     [{ value: ME.projects.filter(p => p.link).length, label: "projects with live demos" },
-     { value: 15, label: "public repos on GitHub" }, ...ME.stats].map(stamp).join("") +
+     { value: 15, label: "public repos on GitHub" }, ...ME.stats].map(stat).join("") +
   `</div><div class="facts">` +
-    ME.testimonials.map((t, i) => `<div class="fact" data-reveal ${gap(i)}><h3>${esc(plain(t.name))}</h3><h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.cert ? out(t.cert, "view certificate ↗", "more") : ""}</div>`).join("") +
+    ME.testimonials.map(t => `<div class="fact" data-in><h3>${esc(plain(t.name))}</h3><h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>${t.cert ? out(t.cert, "View certificate ↗", "more") : ""}</div>`).join("") +
   `</div>
-  <div class="libcard" data-reveal>
-    <div class="top">
-      <div><div class="holder">${esc(ME.name)}</div><p>is entitled to draw books from the <b>${esc(ME.libraryName)}</b> and is responsible for all books taken on this card.</p></div>
-      <div class="due">EXPIRES<br>${inOneYear.toLocaleDateString("en-GB")}</div>
-    </div>
-    <table><tr><th>Title (coursework)</th><th>Section</th><th>Returned?</th></tr>
-    ${ME.books.map(b => `<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join("")}</table>
-    <p class="note">${esc(ME.libraryNote)}</p>
-  </div>`;
+  <p class="course" data-in><b>Coursework</b> ${ME.books.map(b => esc(b[0])).join(", ")}. <i>${esc(ME.libraryNote)}</i></p>`;
 
 /* ---------------- animated playground plates ---------------- */
-$("#tiles").innerHTML = ME.photos.map((p, i) => `
-  <button type="button" class="play" data-reveal data-go="${esc(p.go)}" ${gap(i)}>
-    <span class="art">${PHOTO_ART[p.art] || p.emoji}</span>
-    <span class="fig">Fig. ${i + 1}</span>
+$("#tiles").innerHTML = ME.photos.map(p => `
+  <button type="button" class="play glow" data-in data-go="${esc(p.go)}">
+    <span class="art">${(PHOTO_ART[p.art] || p.emoji).replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ')}</span>
     <span class="cap">${esc(p.cap)}</span>
-    <span class="go">${p.go[0] === "#" ? "see the work" : "see " + esc(p.go)} ☞</span>
+    <span class="go">${p.go[0] === "#" ? "see the work" : "see " + esc(p.go)}</span>
   </button>`).join("");
 $("#tiles").onclick = e => {
   const b = e.target.closest("[data-go]"); if (!b) return;
@@ -104,46 +88,44 @@ $("#tiles").onclick = e => {
 };
 
 /* ---------------- projects ---------------- */
-$("#projectList").innerHTML = ME.projects.map((p, i) => `
-  <article class="pcard" data-reveal data-project="${esc(p.name)}">
+$("#projectList").innerHTML = ME.projects.map(p => `
+  <article class="pcard" data-in data-project="${esc(p.name)}">
     <div class="ptext">
-      <div class="pnum"><b>No. ${roman(i)}</b><em>${esc(p.years)}</em></div>
+      <p class="pmeta">${esc(p.years)}</p>
       <h3>${esc(p.name)}</h3><h4>${esc(p.tagline)}</h4>
       ${p.story.map(s => `<p>${esc(s)}</p>`).join("")}
-      <div class="tags dots">${p.tags.map(t => `<span>${esc(t)}</span>`).join(" ")}</div>
+      <p class="tags">${p.tags.map(esc).join(", ")}</p>
       <div class="pbtns">${p.link ? out(p.link, "Live demo ↗", "btn primary") : ""}${p.code ? out(p.code, "Code ↗", "btn") : ""}<span class="plive"></span></div>
     </div>
     <figure class="shot">
-      <div class="print">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || p.name)}">` : ""}</div>
+      <div class="print glow">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || p.name)}">` : ""}</div>
       <figcaption>${esc(p.shotCap)}</figcaption>
     </figure>
   </article>`).join("");
 const cards = $$(".pcard");
 
 /* ---------------- experience timeline ---------------- */
-$("#timeline").insertAdjacentHTML("beforeend", ME.jobs.map(j => `
-  <article class="job" data-reveal>
-    <span class="node">${j.avatar ? `<img src="${esc(j.avatar)}" alt="">` : esc(j.company[0])}</span>
+$("#timeline").innerHTML = ME.jobs.map(j => `
+  <article class="job" data-in>
+    <p class="when">${esc(j.dates)}</p>
     <div class="jbody">
-      <div class="when">${esc(j.dates)}</div>
-      <h3>${esc(j.role)} <em>@ ${esc(j.company)}</em></h3>
+      <h3>${esc(j.role)}</h3><p class="where">${esc(j.company)}</p>
       <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="jlinks">${(j.links || []).map(l => out(l.url, l.label, "more")).join("")}${j.cert ? out(j.cert, j.certLabel || "certificate ↗", "more") : ""}</div>
     </div>
-  </article>`).join(""));
+  </article>`).join("");
 
-/* ---------------- certificates, each under a wax seal ---------------- */
-$("#credsGrid").innerHTML = ME.postsA.map((p, i) => `
-  <article class="cred" data-reveal style="--delay:${(i % 2) * .1}s">
-    <div class="when">${esc(p.date)}</div>
-    <h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><p class="aside">${esc(p.aside)}</p>
-    <div class="jlinks">${p.url && p.url !== "#" ? out(p.url, "view proof ↗", "more") : ""}${(p.links || []).map(l => out(l.url, l.label, "more")).join("")}</div>
-    <span class="wax" aria-hidden="true">${esc(ME.initials)}</span>
+/* ---------------- certificates ---------------- */
+$("#credsGrid").innerHTML = ME.postsA.map(p => `
+  <article class="cred" data-in>
+    <p class="when">${esc(p.date)}</p>
+    <div><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p></div>
+    <div class="jlinks">${p.url && p.url !== "#" ? out(p.url, "View proof ↗", "more") : ""}${(p.links || []).map(l => out(l.url, l.label, "more")).join("")}</div>
   </article>`).join("");
 
 /* ---------------- live from GitHub ---------------- */
 {
-  const LANG = { "Python": "#2f5d8a", "Jupyter Notebook": "#a4501b", "TypeScript": "#245f86", "JavaScript": "#8f6d08", "HTML": "#a2381c" };
+  const LANG = { "Python": "#6fa3d8", "Jupyter Notebook": "#e08e5a", "TypeScript": "#5fa8d3", "JavaScript": "#e3c04f", "HTML": "#e07a5f" };
   const short = l => l === "Jupyter Notebook" ? "Jupyter" : l;
   const KEY = "gh-repos-v1", TTL = 30 * 60 * 1000, FIRST = 6;
   const profile = `https://github.com/${ME.github.user}`;
@@ -165,7 +147,7 @@ $("#credsGrid").innerHTML = ME.postsA.map((p, i) => `
     } catch { return cached; }   // rate-limited or offline: an old copy beats nothing
   };
   const row = (r, i) => `
-    <article class="repo" style="--i:${i};--lang:${LANG[r.lang] || "#6f5536"}">
+    <article class="repo" style="--i:${i};--lang:${LANG[r.lang] || "#8b8e8d"}">
       <h3>${out(r.url, r.name)}</h3>
       <p>${esc(r.about || "No description yet. The code will have to speak for itself.")}</p>
       <div class="meta">${r.lang ? `<span><i></i>${esc(short(r.lang))}</span>` : ""}${r.stars ? `<span>★ ${r.stars}</span>` : ""}<span>pushed ${ago(r.pushed)}</span></div>
@@ -193,7 +175,7 @@ $("#credsGrid").innerHTML = ME.postsA.map((p, i) => `
       return;
     }
     repos = data.list; latest = repos[0];
-    $("#repoStat b").textContent = data.total;
+    { const n = $("#repoStat [data-count]"); n.dataset.count = data.total; if (n.textContent === "15") n.textContent = data.total; }
     filters(); paint(); paintNow();
     for (const c of cards) {   // live commit line on each project
       const p = ME.projects.find(x => x.name === c.dataset.project);
@@ -203,18 +185,12 @@ $("#credsGrid").innerHTML = ME.postsA.map((p, i) => `
   });
 }
 
-/* ---------------- music: each song is a newspaper clipping ---------------- */
+/* ---------------- music ---------------- */
 {
   let now = -1;
   $("#vinyls").innerHTML = ME.songs.map(([t, a, , c = {}], i) => `
-    <button type="button" class="vinyl" data-reveal data-i="${i}" aria-label="Play ${esc(t)} by ${esc(a)}" ${gap(i)}>
-      <span class="paper">
-        <span class="mast"><b>${esc(c.paper || "On Repeat")}</b><small>${c.page ? "page " + esc(c.page) : "today"}</small></span>
-        <strong>${esc(c.head || t)}</strong>
-        <span class="blurb">${esc(c.blurb || "")}</span>
-        <span class="track"><span class="disc"></span><span><b>${esc(t)}</b><small>${esc(a)}</small></span></span>
-        <em>${esc(c.note || "")}</em>
-      </span>
+    <button type="button" class="vinyl" data-in data-i="${i}" aria-label="Play ${esc(t)} by ${esc(a)}">
+      <span class="disc"></span><span class="song"><b>${esc(t)}</b><small>${esc(a)}</small></span><em>${esc(c.note || "")}</em>
     </button>`).join("");
   const paint = () => $$(".vinyl").forEach(v => v.classList.toggle("on", +v.dataset.i === now));
   const stop = () => { now = -1; $("#npVideo").innerHTML = ""; $("#np").classList.remove("show"); paint(); };
@@ -239,8 +215,8 @@ $("#idea").onsubmit = e => {
   location.href = `mailto:${ME.contacts[0][1]}?subject=${encodeURIComponent("Let's build something")}&body=${encodeURIComponent(e.target.querySelector("input").value)}`;
 };
 $("#quote").innerHTML = `“${esc(ME.quote[0])}”<small>${esc(ME.quote[1])}</small>`;
-$("#foot").innerHTML = `<b class="wax">${esc(ME.initials)}</b><span>handmade by ${esc(ME.name)} · ${new Date().getFullYear()} · no cookies, only coffee</span>`;
-console.log("%c^ if you're reading console logs on random websites, you're going places ;)", "font-size:14px;color:#7c2217");
+$("#foot").innerHTML = `<span>handmade by ${esc(ME.name)} · ${new Date().getFullYear()} · no cookies, only coffee</span>`;
+console.log("%c^ if you're reading console logs on random websites, you're going places ;)", "font-size:14px;color:#ffc928");
 
 /* ---------------- menu, chat shortcut ---------------- */
 const menu = open => { $(".nav").classList.toggle("open", open); $("#menuBtn").setAttribute("aria-expanded", open); };
@@ -262,9 +238,6 @@ function onScroll() {
   for (const a of links) if ($(a.hash).getBoundingClientRect().top <= innerHeight * .4) current = a.hash;
   if (innerHeight + scrollY >= h.scrollHeight - 4) current = "#contact";
   links.forEach(a => a.classList.toggle("on", a.hash === current));
-
-  const t = $("#timeline").getBoundingClientRect();
-  $("#beamFill").style.transform = `scaleY(${Math.min(1, Math.max(0, (innerHeight * .65 - t.top) / t.height))})`;
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
 addEventListener("scroll", queue, { passive: true });
@@ -272,10 +245,4 @@ addEventListener("resize", queue);
 addEventListener("load", queue);
 $("#aiClose").addEventListener("click", queue);
 
-/* ---------------- fade in as things arrive ---------------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in"); io.unobserve(e.target);
-}), { threshold: .1 });
-$$("[data-reveal], .title").forEach(el => io.observe(el));
 onScroll();

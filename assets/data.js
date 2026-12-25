@@ -5,8 +5,6 @@ const ME = {
   name: "Sahil Mishra",
   short: "sahil",               // nickname used in a few playful spots
   initials: "SM",
-  photo: "me.jpg",  // profile picture, built into the page
-  photoCap: "",
   intro: {                      // the tone slider switches between these
     chill: [
       "yo, I'm <b>Sahil</b> <span class=\"wave\">👋</span>",
@@ -31,7 +29,7 @@ const ME = {
     ["gh", "sahilmishra108", "https://github.com/sahilmishra108"]
   ],
   quote: ["attention is all you need", "— Vaswani et al., and also my inbox"],
-  photos: [  // put an image URL in `img` (e.g. "me.jpg") or leave null for a coloured placeholder
+  photos: [  // put an image URL in `img` or leave null for a coloured placeholder
     // `art` picks an animated scene from PHOTO_ART below; `img` (a photo) wins if both are set
     { img: null, art: "icu", go: "e-Vilochan", emoji: "🏥", color: "#4f9d8f", cap: "teaching ICUs to text doctors" },
     { img: null, art: "bus", go: "#work", emoji: "🚌", color: "#d08a3c", cap: "making buses less late, one model at a time" },
