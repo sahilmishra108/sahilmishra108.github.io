@@ -70,17 +70,17 @@ button{cursor:pointer}
 .dusk{opacity:clamp(0,calc((var(--t) - .12)*1.75),1);background:linear-gradient(#10141f,#1e2036 34%,#3b2c49 62%,#6d3b4b 82%,#8d4a45)}
 .night{opacity:clamp(0,calc((var(--t) - .58)*2.4),1);background:linear-gradient(#090c12,#0d1219 60%,#121823)}
 .stars{opacity:clamp(0,calc((var(--t) - .55)*2.2),.95);background-image:radial-gradient(1.2px 1.2px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,rgba(255,255,255,.7),transparent),radial-gradient(1.4px 1.4px at 196px 21px,rgba(255,236,200,.9),transparent),radial-gradient(1px 1px at 268px 148px,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 66px 190px,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 326px 228px,rgba(255,255,255,.75),transparent);background-size:360px 260px;-webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
-.sun{position:absolute;left:83%;top:47%;width:clamp(120px,14vw,230px);aspect-ratio:1;margin-left:calc(clamp(120px,14vw,230px)/-2);border-radius:50%;background:linear-gradient(#ffe6a6,#ffb75c 52%,#f3713c);box-shadow:0 0 60px 10px rgba(255,190,100,.5),0 0 190px 70px rgba(255,140,70,.36);opacity:clamp(0,calc((1 - var(--t))*3),1);transform:translateY(calc(var(--t)*70vh))}
 .skyline{position:absolute;left:0;bottom:0;width:100%;min-width:760px;height:auto;max-height:52vh;fill:#17131b;opacity:clamp(0,calc((1 - var(--t))*3.2),1)}
 .skyline .far{fill:#35212d}
+@media (min-width:960px){.skyline .gate{transform:translateX(-62px)}}
 
 /* header: his name across the sky, with him between the two words */
-.hero{--fs:min(13vw,34vh);position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.hero{--fs:min(10.6vw,25vh);position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
 .hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:120px;background:linear-gradient(transparent,rgba(12,11,17,.92) 88%)}
-.hero h1{position:absolute;z-index:1;left:4vw;right:4vw;top:max(96px,13.5vh);display:flex;justify-content:space-between;font-size:var(--fs);font-weight:700;line-height:.92;letter-spacing:-.055em;white-space:nowrap}
+.hero h1{position:absolute;z-index:1;left:4vw;right:4vw;top:max(96px,13.5vh);display:flex;gap:.2em;font-size:var(--fs);font-weight:700;line-height:.92;letter-spacing:-.055em;white-space:nowrap}
 .hero h1 small{position:absolute;left:.1em;bottom:calc(100% - .02em);left:4px;font-size:clamp(20px,2vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
 .nm span{display:inline-block}
-.fig{--f:min((100vh - 74px)*1.19,1060px);position:absolute;z-index:2;left:calc(45.6vw - var(--f)*.2595);bottom:calc(var(--f)*-.16);height:var(--f);aspect-ratio:1038/2000}
+.fig{--f:min((100vh - 74px)*1.19,1060px);position:absolute;z-index:2;right:.6vw;bottom:calc(var(--f)*-.16);height:var(--f);aspect-ratio:1038/2000}
 .me{display:block;width:100%;height:100%}
 .hero-in{position:absolute;z-index:3;left:4vw;bottom:clamp(34px,7vh,76px)}
 .iam{font-size:clamp(26px,3.1vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
@@ -88,7 +88,7 @@ button{cursor:pointer}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero .btn.quiet{color:#fff;background:rgba(18,15,23,.72)}
 .hero .btn.quiet:hover{background:#120f17}
-.role{position:absolute;z-index:3;right:4.4vw;text-align:right;top:calc(max(96px,13.5vh) + var(--fs)*1.02);font-size:clamp(17px,1.5vw,22px);line-height:1.4}
+.role{position:absolute;z-index:3;left:4.3vw;top:calc(max(96px,13.5vh) + var(--fs)*1.08);font-size:clamp(17px,1.5vw,22px);line-height:1.4}
 .role b{display:block;font-size:clamp(20px,2vw,31px);font-weight:600;letter-spacing:-.02em}
 
 /* the terrace with the doors */
@@ -285,10 +285,9 @@ input::placeholder{color:var(--dim);opacity:1}
 @media (max-width:960px){
   .hero{--fs:15.6vw}
   .hero h1{top:104px} .hero h1 small{bottom:calc(100% + 4px)}
-  .fig{--f:min((100vh - 104px - 15.6vw)*1.19,112vw);left:auto;right:1vw}
+  .fig{--f:min((100vh - 104px - 15.6vw)*1.19,112vw);right:0}
   .pad{font-size:clamp(20px,4vw,38px)} .iam{font-size:clamp(28px,5vw,46px)}
-  .sun{display:none}
-  .role{left:4.4vw;right:auto;text-align:left;top:calc(116px + 15.6vw)}
+  .role{top:calc(116px + 15.6vw)}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .passes{gap:18px;padding:0} .event{padding-inline:16px} .pass>div{padding:18px 16px 20px}
   .songs{grid-template-columns:minmax(0,1fr)}
@@ -299,8 +298,7 @@ input::placeholder{color:var(--dim);opacity:1}
   .role{position:relative;left:auto;top:auto;margin-top:12px} .role b{display:inline;margin-right:8px;font-size:inherit}
   .hero{display:flex;flex-direction:column} .role{order:1} .hero-in{order:2;position:relative;left:auto;bottom:auto;margin-top:26px}
   .iam{font-size:clamp(27px,8vw,40px)} .pad{margin-top:20px;font-size:clamp(20px,6.4vw,36px)} .cta{margin-top:24px}
-  .fig{--f:min(180vw,94vh);left:calc(50% - var(--f)*.26);right:auto;bottom:calc(var(--f)*-.45)}
-  .sun{display:none}
+  .fig{--f:min(180vw,94vh);right:0;bottom:calc(var(--f)*-.45)}
   .links a:first-child,.links a:last-child{grid-column:1/-1}
   .links{gap:12px} .links a{padding:20px 12px 18px} .links b{font-size:18px} .links small{padding:0 4px;font-size:13px}
   .sign::after{background:linear-gradient(var(--panel),transparent 40px)}
