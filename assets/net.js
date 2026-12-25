@@ -16,7 +16,7 @@
     const box = hero.getBoundingClientRect(), p = pad.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
     if (Math.abs(box.width - W) < 1 && Math.abs(box.height - H) < 1) return;
     W = box.width; H = box.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = W >= 600, mid = wide && W <= 960, cta = $(".cta").getBoundingClientRect().bottom - box.top;
+    const wide = W >= 600, mid = wide && W <= 960 && H > 520, cta = $(".cta").getBoundingClientRect().bottom - box.top;
     /* wide screens: from the pad to the right; tablets: across the empty middle; phones: down from the buttons */
     const from = mid ? W * .05 : wide ? p.right - box.left + W * .045 : cta + 34, to = wide ? W * 1.01 : H - 26;
     const lo = wide ? H * (mid ? .32 : .45) : 14, hi = wide ? H * (mid ? .66 : .93) : W - 14;

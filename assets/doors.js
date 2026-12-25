@@ -10,6 +10,8 @@
         <p class="cap"><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span>${out(p.code, "Code ↗")}</p>
       </div>`).join("")}</div>`;
 
+  dots(hall.querySelector(".doors"), $$(".bay"));
+
   /* Click: the door comes forward and swings open on its lit room. Two buttons then: close it, or open the site.
      Left alone, it takes you in and opens the site. Back on this page the door is still open, until you close it. */
   const EASE = "cubic-bezier(.3,.05,.15,1)", LOOK = 2500, wait = ms => new Promise(r => setTimeout(r, ms));

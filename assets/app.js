@@ -61,6 +61,21 @@ $("#passes").innerHTML = ME.extras.map(x => `
 $("#links").innerHTML = ME.contacts.map(([kind, text, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener"><span class="tag"><b>${esc(kind)}</b><small>${esc(text)}</small></span></a>`).join("");
 constellation($("#links"), [[2, 34], [14, 62, "down"], [25, 47], [37, 36, "up"], [50, 52], [62, 64, "down"], [75, 48], [87, 36, "up"], [98, 58]], [[30, 1], [9, 12, "right"], [21, 38, "right"], [8, 63, "right"], [20, 88, "right"], [4, 99]]);
 
+/* on a phone the doors and the passes slide sideways: dots show where you are */
+const dots = (row, items) => {
+  const bar = document.createElement("div"); bar.className = "dots"; bar.setAttribute("aria-hidden", "true");
+  bar.innerHTML = "<i></i>".repeat(items.length); row.after(bar);
+  const mark = () => {
+    const mid = row.getBoundingClientRect().left + row.clientWidth / 2, end = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+    let at = 0, best = 1e9;
+    items.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < best) { best = d; at = i; } });
+    if (row.scrollLeft < 4) at = 0; else if (end) at = items.length - 1;
+    [...bar.children].forEach((d, i) => d.classList.toggle("on", i === at));
+  };
+  row.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); addEventListener("resize", mark); mark();
+};
+dots($("#passes"), $$(".hook"));
+
 /* the record player: pick a song and the arm comes down; pick it again to stop */
 {
   let now = -1;
