@@ -91,6 +91,13 @@ button{cursor:pointer}
 .role{position:absolute;z-index:3;left:4.3vw;top:calc(max(96px,13.5vh) + var(--fs)*1);font-size:clamp(17px,1.5vw,22px);line-height:1.4}
 .role b{display:block;font-size:clamp(20px,2vw,31px);font-weight:600;letter-spacing:-.02em}
 
+/* the door you clicked, brought to the front (doors.js) */
+.stage{position:fixed;z-index:90;inset:0;overflow:hidden}
+.stage .dim,.stage .flash{position:absolute;inset:0;opacity:0}
+.stage .dim{background:radial-gradient(60% 60% at 50% 50%,rgba(34,22,24,.93),rgba(8,9,13,.97))}
+.stage .flash{background:radial-gradient(70% 70% at 50% 48%,#ffe2a6,#d8964c 60%,#8c5426)}
+.stage .cam{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 47%}
+.stage .door{pointer-events:none;isolation:isolate}
 /* the terrace with the doors */
 .hall-sec{position:relative;scroll-margin-top:-12px;padding:clamp(84px,12vh,130px) var(--side) 0;overflow:hidden}
 .hall-sec::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(46vh,420px);background:linear-gradient(rgba(12,11,17,.92),transparent)}
