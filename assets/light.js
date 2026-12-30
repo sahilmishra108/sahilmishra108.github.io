@@ -2,17 +2,19 @@
    bulb comes on, and at the very end Sahil signs the page. */
 {
   const work = $("#work"), line = $("#timeline"), evening = $(".evening");
-  let queued = false, was = "";
-  function draw() {
-    queued = false;
-    const night = work.offsetTop + innerHeight * .1;   // where it is fully dark
-    const t = Math.min(1, Math.max(0, scrollY / night)).toFixed(3);
-    if (t !== was) { evening.style.setProperty("--t", was = t); evening.classList.toggle("late", t >= 1); }
-    const r = line.getBoundingClientRect();   // the bright dot runs down the line with you
-    line.style.setProperty("--at", Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height)).toFixed(4));
-  }
-  const wake = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); draw();
+  const sky = [[".dusk", .12, 1.75, 1], [".night", .58, 2.4, 1], [".stars", .55, 2.2, .95]].map(([s, from, speed, max]) => ({ el: evening.querySelector(s), from, speed, max, was: -1 }));
+  const fill = line.querySelector(".rail i"), dot = line.querySelector(".rail b");
+  let night = 1, top = 0, tall = 1, half = 0, late = null, ran = -1;
+  onPage({
+    measure() { half = innerHeight * .5; night = work.offsetTop + innerHeight * .1; top = pageTop(line); tall = line.offsetHeight; ran = -1; },   // night: where it is fully dark
+    move(y) {
+      const t = Math.min(1, Math.max(0, y / night));
+      for (const s of sky) { const o = Math.min(s.max, Math.max(0, (t - s.from) * s.speed)); if (o !== s.was) s.el.style.opacity = s.was = o; }
+      if (late !== (late = t >= 1)) evening.classList.toggle("late", late);
+      const at = Math.min(1, Math.max(0, (y + half - top) / tall));   // the bright dot runs down the line with you
+      if (at !== ran) { ran = at; fill.style.transform = `scaleY(${at})`; dot.style.transform = `translateY(${at * tall}px)`; }
+    }
+  });
   new IntersectionObserver(([e]) => work.classList.toggle("glowing", e.isIntersecting), { rootMargin: "0px 0px -42% 0px" }).observe(work);
 
   /* the signature plays once when it comes into view, then stays on the glass */

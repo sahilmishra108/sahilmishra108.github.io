@@ -15,7 +15,7 @@ for(var i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])}
 var base=el('path','base',svg);base.setAttribute('d',path);base.style.setProperty('--l',Math.ceil(L));
 /* a link lights the whole way to its neighbours */
 var from=0,last=-1;for(i=0;i<P.length;i++){if(own[i]===undefined&&i<P.length-1)continue;if(i>from){var g=el('path','seg',svg);g.setAttribute('d','M'+P.slice(from,i+1).map(function(p){return p[0]+' '+p[1]}).join('L'));g.setAttribute('data-a',last);g.setAttribute('data-b',own[i]===undefined?-1:own[i])}from=i;last=own[i]===undefined?-1:own[i]}
-var beam=el('path','beam',svg);beam.setAttribute('d',path);beam.style.setProperty('--l',Math.ceil(L));
+['beam halo','beam'].forEach(function(c){var b=el('path',c,svg);b.setAttribute('d',path);b.style.setProperty('--l',Math.ceil(L))});
 P.forEach(function(p,i){if(!p[2]){var c=el('circle','dot',svg);c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%2?2.6:2);c.style.setProperty('--i',i)}});reach=el('path','reach',svg)}
 draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(host);
 /* your pointer joins the figure */

@@ -5,6 +5,23 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Groq functions in ai/, hosted on Vercel. Leave empty to switch the AI off. */
 const AI_API = "https://sahil-portfolio-ai.vercel.app/api";
+const touch = matchMedia("(pointer: coarse)").matches;
+/* One scroll loop for the whole page. measure() reads positions once (and again when the layout changes);
+   move() runs at most once a frame and only writes, so scrolling never has to stop and lay the page out. */
+const onPage = (() => {
+  const jobs = []; let queued = false, stale = true;
+  const run = () => {
+    queued = false;
+    if (stale) { stale = false; jobs.forEach(j => j.measure()); }
+    const y = scrollY; jobs.forEach(j => j.move(y));
+  };
+  const wake = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+  const again = () => { stale = true; wake(); };
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", again); addEventListener("load", again);
+  new ResizeObserver(again).observe(document.body);
+  return job => { jobs.push(job); again(); };
+})();
+const pageTop = el => el.getBoundingClientRect().top + scrollY;
 const out = (href, text, cls = "more") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text).replace(/ ↗/g, "\u00a0↗")}</a>`;
 
 /* "I build AI that …" on a desk pad: the top sheet flips over to show the next one */
@@ -24,24 +41,27 @@ const out = (href, text, cls = "more") => `<a class="${cls}" href="${esc(href)}"
 /* the story: a line of jobs, with the year beside it */
 $("#timeline").innerHTML = ME.jobs.map(j => `
   <li class="job" data-year="${/\d{4}/.exec(j.dates)[0]}">
-    <div class="face"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt)}" width="260" height="260"></div>
+    <div class="face"><img src="${esc(j.avatar)}" alt="${esc(j.avatarAlt)}" width="260" height="260" loading="lazy" decoding="async"></div>
     <p class="mono">${esc(j.dates.replace(" · ", ", "))}</p>
     <h3>${esc(j.role)}</h3><p class="where">${esc(j.company)}</p>
     <ul>${j.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
     <div class="jlinks">${j.links.map(([text, url]) => out(url, text)).join("")}</div>
-  </li>`).join("");
+  </li>`).join("") + `<li class="rail" aria-hidden="true"><i></i><b></b></li>`;
 {
   const jobs = $$(".job"), year = $("#year");
   year.innerHTML = [0, 1, 2, 3].map(() => `<span class="digit"><i>${[..."0123456789"].map(n => `<b>${n}</b>`).join("")}</i></span>`).join("");
-  let at = -1;
-  window.markYear = () => {   // the job nearest the middle of the screen is the one we talk about
+  let at = -1, spans = [], half = 0;
+  const measure = () => { half = innerHeight * .5; spans = jobs.map(j => { const top = pageTop(j); return [top, top + j.offsetHeight]; }); };
+  const move = y => {   // the job nearest the middle of the screen is the one we talk about
     let best = 0, gap = 1e9;
-    jobs.forEach((j, k) => { const r = j.getBoundingClientRect(), g = Math.max(r.top - innerHeight * .5, innerHeight * .5 - r.bottom, 0); if (g < gap) { gap = g; best = k; } });
+    const mid = y + half;
+    spans.forEach(([top, end], k) => { const g = Math.max(top - mid, mid - end, 0); if (g < gap) { gap = g; best = k; } });
     if (best === at) return;
     at = best;
     jobs.forEach((j, k) => j.classList.toggle("on", k === at));
     [...jobs[at].dataset.year].forEach((n, k) => year.children[k].firstChild.style.transform = `translateY(${-n * 10}%)`);
   };
+  onPage({ measure, move });
 }
 
 /* about, certificates, contact */
@@ -50,7 +70,7 @@ $("#aboutBody").innerHTML = `
   <dl class="skills" data-in>${ME.skills.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 $("#wall").innerHTML = ME.certificates.map(c => `
   <a class="framed" data-in href="${esc(c.url)}" target="_blank" rel="noopener">
-    <span class="frame"><img src="${esc(c.img)}" alt="Certificate: ${esc(c.title)}" width="1120" height="800" loading="lazy"></span>
+    <span class="frame"><img src="${esc(c.img)}" alt="Certificate: ${esc(c.title)}" width="1120" height="800" loading="lazy" decoding="async"></span>
     <b>${esc(c.title)}</b><span>${esc(c.text)}</span>
   </a>`).join("");
 $("#passes").innerHTML = ME.extras.map(x => `
@@ -72,7 +92,8 @@ const dots = (row, items) => {
     if (row.scrollLeft < 4) at = 0; else if (end) at = items.length - 1;
     [...bar.children].forEach((d, i) => d.classList.toggle("on", i === at));
   };
-  row.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); addEventListener("resize", mark); mark();
+  let queued = false;
+  row.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true }); addEventListener("resize", mark); mark();
 };
 dots($("#passes"), $$(".hook"));
 
@@ -95,21 +116,21 @@ dots($("#passes"), $$(".hook"));
 /* menu */
 const menu = open => { $(".nav").classList.toggle("open", open); $("#menuBtn").setAttribute("aria-expanded", open); };
 $("#menuBtn").onclick = () => menu(!$(".nav").classList.contains("open"));
+[...$("#navLinks").children].forEach((a, i) => a.style.setProperty("--i", i));
 $("#navLinks").onclick = () => menu(false);
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".nav")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".nav").classList.contains("open")) { menu(false); $("#menuBtn").focus(); } });
 
 /* scroll: the bar, where we are, the year */
 const links = $$('#navLinks a[href^="#"]');
-let queued = false;
-function onScroll() {
-  queued = false;
-  $(".nav").classList.toggle("solid", scrollY > 30);
-  markYear();
-  let current = "";
-  for (const a of links) if ($(a.hash).getBoundingClientRect().top <= innerHeight * .4) current = a.hash;
-  links.forEach(a => a.classList.toggle("on", a.hash === current));
+{
+  const nav = $(".nav"); let tops = [], line = 0, solid = null, current = null;
+  onPage({
+    measure() { line = innerHeight * .4; tops = links.map(a => pageTop($(a.hash))); },
+    move(y) {
+      if (solid !== (solid = y > 30)) nav.classList.toggle("solid", solid);
+      let now = -1; tops.forEach((top, k) => { if (top - y <= line) now = k; });
+      if (now !== current) { current = now; links.forEach((a, k) => a.classList.toggle("on", k === now)); }
+    }
+  });
 }
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
-addEventListener("scroll", queue, { passive: true });
-addEventListener("resize", queue);
-addEventListener("load", queue);
-onScroll();

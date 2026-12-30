@@ -68,10 +68,11 @@
     g.globalAlpha = 1;
   }
 
-  const loop = now => { raf = 0; if (!seen || document.hidden) return; draw(now, Math.min(.05, (now - last) / 1000)); last = now; raf = requestAnimationFrame(loop); };
+  const GAP = touch ? 30 : 14;   // a slow drift: 30 pictures a second are plenty on a phone, and leave room for scrolling
+  const loop = now => { raf = 0; if (!seen || document.hidden) return; if (now - last < GAP) { raf = requestAnimationFrame(loop); return; } draw(now, Math.min(.05, (now - last) / 1000)); last = now; raf = requestAnimationFrame(loop); };
   const run = () => { if (!calm && !raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   lay(); new ResizeObserver(lay).observe(hero); if (document.fonts) document.fonts.ready.then(() => { W = 0; lay(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(hero);
+  new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .12; run(); }, { threshold: [0, .12, .2] }).observe(hero);
   document.addEventListener("visibilitychange", run); document.addEventListener("flip", signal);
   hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const b = hero.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
   hero.addEventListener("pointerleave", () => { mouse.x = -999; });
